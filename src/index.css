@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — mirrors BimaNetra/BimaEndorse's Figma variable set.
+   Used by FieldInput and FieldSelect CSS modules. */
+:root {
+  /* brand */
+  --color-brand-primary: #4100cf;
+  --color-brand-primary-muted: #9082b3;
+  --color-brand-primary-subtle: #f4f1ff;
+
+  /* labels */
+  --color-label-basic: #1c1d1f;
+  --color-label-primary: #1c1d1f;
+  --color-label-secondary: #6f7378;
+  --color-label-tertiary: #a9acb1;
+  --color-label-disabled: rgba(169, 172, 177, 0.48);
+  --color-fill-disabled: rgba(169, 172, 177, 0.24);
+  --color-label-inverse: #ffffff;
+
+  /* semantic */
+  --color-success: #00b200;
+  --color-error: #f10000;
+  --color-error-subtle: rgba(241, 0, 0, 0.05);
+  --color-caution: #ffcf0e;
+  --color-caution-border: #ffe890;
+  --color-caution-label: #b38f0a;
+  --color-info: #1458d2;
+
+  /* surfaces */
+  --color-card: #ffffff;
+  --color-card-sunken: #f4f5f6;
+  --color-card-recessed: #e6e8ea;
+  --color-border-subtle: #e6e8ea;
+  --color-divider: #d2d5d8;
+  --color-input-fill: rgba(65, 0, 207, 0.02);
+  --color-input-stroke: rgba(169, 172, 177, 0.56);
+
+  /* spacing */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+
+  /* radii */
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+
+  /* type */
+  --font-size-75: 12px;
+  --font-size-100: 14px;
+  --font-size-200: 16px;
+  --track-500: 0em;
+
+  /* borders */
+  --border-hairline: 0.5px;
+
+  /* shadows */
+  --shadow-raised: 0 0 12px rgba(169, 172, 177, 0.24);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-flip: 0.25s;
+}
+
+*,
+*::before,
+*::after {
+  font-family: 'Anek Latin', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

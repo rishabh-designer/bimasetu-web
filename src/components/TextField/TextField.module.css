@@ -1,0 +1,51 @@
+/*
+ * What TextField's Tailwind classes can't say. Each value reads a --text-field-* property and falls
+ * back to the palette, so a screen restyles the field by setting the property on any wrapper.
+ */
+
+/* focus thickens the underline by a pixel, drawn inside so nothing shifts */
+.focus {
+  box-shadow: inset 0 calc(-1 * var(--text-field-focus-width, 1px)) 0
+    var(--text-field-focus, theme('colors.side.cta'));
+}
+
+.focusError {
+  box-shadow: inset 0 calc(-1 * var(--text-field-focus-width, 1px)) 0
+    var(--text-field-focus-error, theme('colors.side.alert'));
+}
+
+/*
+ * Autofill. Chrome paints a filled-in field pale blue and its text black; keep the field's own wash
+ * and colour. It also holds an autofilled password back from the page until the first click, so a
+ * no-op animation marks the moment a field is filled in (autofillStart) or changed after
+ * (autofillEnd), and TextField counts the field as filled meanwhile.
+ */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: currentColor;
+  transition: background-color 600000s 0s;
+  animation: autofillStart 1ms;
+}
+
+.input:not(:-webkit-autofill) {
+  animation: autofillEnd 1ms;
+}
+
+@keyframes autofillStart {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes autofillEnd {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}

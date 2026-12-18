@@ -1,0 +1,90 @@
+/* BimaNetra multiline field — mirrors FieldInput but top-aligned for icons */
+
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-bottom: 1px solid var(--color-input-stroke);
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+  background: var(--color-card);
+  --field-ink: var(--color-label-basic);
+  --check-ink: var(--color-input-stroke);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wrapper[data-status='empty']:not(:focus-within) {
+  border-bottom-width: var(--border-hairline);
+  padding-bottom: calc(var(--spacing-12) + 0.5px);
+}
+
+.wrapper[data-status='empty']:hover {
+  border-bottom-color: var(--color-label-secondary);
+  --check-ink: var(--color-label-secondary);
+}
+
+.wrapper[data-status='empty']:focus-within {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  --field-ink: var(--color-brand-primary);
+}
+
+.wrapper[data-status='userFilled'] {
+  background: var(--color-input-fill);
+}
+
+.wrapper[data-status='error'] {
+  border-bottom-color: var(--color-error);
+  background: var(--color-error-subtle);
+  --field-ink: var(--color-error);
+}
+
+.wrapper[data-locked] {
+  --field-ink: var(--color-label-disabled);
+  --check-ink: var(--color-input-stroke);
+  border-bottom-color: var(--color-input-stroke);
+  background: var(--color-fill-disabled);
+}
+
+.textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  cursor: text;
+  resize: none;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.375;
+  color: var(--field-ink);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.textarea::placeholder {
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
+  opacity: 1;
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.textarea[data-empty]::placeholder {
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
+}
+
+.suffix {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  /* Align with the first line of text */
+  padding-top: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: var(--color-input-stroke);
+}

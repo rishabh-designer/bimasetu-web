@@ -1,0 +1,111 @@
+/* Drop zone — mirrors BimaNetra Interactive Input (Upload) */
+.zone {
+  --zone-ink: var(--color-info, #4150f5);
+  --zone-tint: color-mix(in srgb, var(--zone-ink) 6%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 200px;
+  padding: 12px 24px;
+  border: 1px dashed var(--zone-ink);
+  border-radius: 24px;
+  background: linear-gradient(to bottom, #fff, var(--zone-tint));
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+  outline: none;
+  user-select: none;
+}
+
+.zone:hover,
+.zone:focus-visible,
+.zone[data-dragging] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--zone-ink) 18%, transparent);
+}
+
+.zone[data-state="failure"] {
+  --zone-ink: var(--color-error, #f04438);
+  border-style: solid;
+  border-width: 1px;
+  cursor: default;
+}
+
+/* Illustration */
+.art {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.zone[data-state="failure"] .art {
+  width: 48px;
+  height: 48px;
+}
+
+/* Text stack */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--zone-ink);
+}
+
+.glyph {
+  width: 16px;
+  height: 16px;
+}
+
+.sub {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--color-label-primary, #55576b);
+}
+
+/* "Try again" button */
+.again {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-subtle, #e5e7eb);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-label-primary, #55576b);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.again:hover {
+  border-color: var(--color-brand-primary, #4100cf);
+  background: color-mix(in srgb, var(--color-brand-primary, #4100cf) 6%, transparent);
+}
+
+/* Hidden real input */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

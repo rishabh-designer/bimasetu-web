@@ -1,0 +1,151 @@
+import { ThemeConfig } from 'antd';
+
+/** antd, dressed as the prototype: Anek Latin, violet, 12px corners, ink greys, light borders. */
+const VIOLET = '#4318D4';
+const INK = '#171630';
+const INK2 = '#5A5A72';
+const INK3 = '#9A9AB0';
+const BORDER = '#E8EAF0';
+const BORDER_STRONG = '#D6DAE4';
+
+export const antdTheme: ThemeConfig = {
+  hashed: false,
+  token: {
+    fontFamily:
+      '"Anek Latin", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif',
+    fontSize: 15,
+    colorPrimary: VIOLET,
+    colorText: INK,
+    colorTextSecondary: INK2,
+    colorTextTertiary: INK3,
+    colorTextPlaceholder: INK3,
+    colorBorder: BORDER_STRONG,
+    colorBorderSecondary: BORDER,
+    colorSuccess: '#0B7A48',
+    colorWarning: '#B54708',
+    colorError: '#D92D20',
+    colorInfo: VIOLET,
+    colorLink: VIOLET,
+    borderRadius: 12,
+    borderRadiusSM: 8,
+    borderRadiusLG: 16,
+    borderRadiusXS: 6,
+    controlHeight: 40,
+    colorBgContainerDisabled: '#F2F3F7',
+    colorBgLayout: '#EEF0F4',
+  },
+  components: {
+    Breadcrumb: { separatorMargin: 4, fontSize: 14 },
+    // antd's own buttons (modal footers, popconfirms, a few screens) drawn as Peetal's: primary = Fill,
+    // default = Ghost, link = Link; Medium 38 / Small 32 / Large 48. Glow, focus ring and squircle
+    // corners are in antd-overrides.css.
+    Button: {
+      fontWeight: 600,
+      lineWidth: 0.5,
+      controlHeight: 38,
+      controlHeightSM: 32,
+      controlHeightLG: 48,
+      borderRadius: 12,
+      borderRadiusSM: 10,
+      borderRadiusLG: 16,
+      contentFontSize: 14,
+      contentFontSizeSM: 12,
+      contentFontSizeLG: 16,
+      paddingInline: 20,
+      paddingInlineSM: 14,
+      paddingInlineLG: 28,
+      colorPrimary: '#4100CF',
+      colorPrimaryHover: '#3800B4',
+      colorPrimaryActive: '#2C0091',
+      colorLink: '#4100CF',
+      colorLinkHover: '#3800B4',
+      colorLinkActive: '#2C0091',
+      primaryShadow: 'none',
+      defaultShadow: 'none',
+      dangerShadow: 'none',
+      defaultBg: 'transparent',
+      defaultColor: '#4100CF',
+      defaultBorderColor: '#E6E8EA',
+      defaultHoverBg: '#FFFFFF',
+      defaultHoverColor: '#4100CF',
+      defaultHoverBorderColor: 'transparent',
+      defaultActiveBg: '#FFFFFF',
+      defaultActiveColor: '#2C0091',
+      defaultActiveBorderColor: '#E6E8EA',
+      colorBgContainerDisabled: '#A9ACB13D',
+      borderColorDisabled: '#A9ACB18F',
+      colorTextDisabled: '#A9ACB17A',
+    },
+    Checkbox: { borderRadiusSM: 4 },
+    Input: {
+      activeBorderColor: VIOLET,
+      hoverBorderColor: '#B5A1F2',
+      colorText: INK,
+    },
+    // BimaNetra's option rows (SelectMenu): 40px, 14px, 12px in; hover greys the row, the pick shows only as a
+    // green tick (antd-overrides.css), not a fill
+    Select: {
+      optionHeight: 40,
+      optionFontSize: 14,
+      optionPadding: '0 12px',
+      optionActiveBg: '#F4F5F6',
+      optionSelectedBg: 'transparent',
+      optionSelectedFontWeight: 500,
+      optionSelectedColor: '#6F7378',
+    },
+    Table: {
+      borderColor: BORDER,
+      headerBg: '#F6F7F9',
+      headerColor: INK,
+      headerSplitColor: 'transparent',
+      colorText: INK2,
+      fontSize: 15,
+      cellPaddingBlock: 13,
+      cellPaddingInline: 16,
+      cellPaddingBlockMD: 12,
+      cellPaddingInlineMD: 16,
+      cellPaddingBlockSM: 9,
+      cellPaddingInlineSM: 12,
+      rowHoverBg: '#FAFAFC',
+    },
+    Form: {
+      itemMarginBottom: 16,
+      verticalLabelPadding: '0 0 4px',
+      labelColor: INK3,
+      labelFontSize: 13,
+      labelHeight: 18,
+    },
+    Tabs: {
+      itemColor: INK2,
+      itemSelectedColor: VIOLET,
+      itemHoverColor: VIOLET,
+      inkBarColor: VIOLET,
+      titleFontSize: 16,
+      horizontalItemGutter: 8,
+      horizontalItemPadding: '8px 14px',
+    },
+    Segmented: {
+      // 14px, the same as the stage pills and filter dropdowns beside them
+      fontSize: 14,
+      itemSelectedBg: VIOLET,
+      itemSelectedColor: '#FFFFFF',
+      itemColor: INK2,
+      trackBg: '#FFFFFF',
+      trackPadding: 3,
+    },
+    Radio: {
+      buttonSolidCheckedBg: VIOLET,
+      buttonCheckedBg: '#EFEAFD',
+    },
+    Modal: {
+      borderRadiusLG: 16,
+      titleFontSize: 22,
+      titleColor: VIOLET,
+      headerBg: '#FFFFFF',
+      footerBg: '#FAFAFC',
+    },
+    Alert: { borderRadiusLG: 16 },
+    Descriptions: { labelBg: '#F6F7F9', colorTextLabel: INK3, colorText: INK },
+    Popover: { borderRadiusLG: 12 },
+  },
+};

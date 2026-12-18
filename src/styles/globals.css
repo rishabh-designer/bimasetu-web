@@ -1,0 +1,265 @@
+/* the base: Anek Latin Medium, 16px, ink on a grey shell. The type uses Medium, Semibold and Bold only:
+   no Regular (the font loads from 500, so anything asking for 400 still gets Medium) */
+body {
+  margin: 0;
+  background-color: var(--shell);
+  color: var(--ink);
+  font: 500 16px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the Ikkat Line under a page title (from BimaEndorse): a violet bar masked by a 40x4 tile,
+   an outlined diamond then a solid one on a 20px pitch, so it re-tiles with the width */
+.ikkat-line {
+  height: 4px;
+  width: 100%;
+  margin: 20px 0;
+  background-color: #4100cf;
+  -webkit-mask: url('/ikkat-divider.svg') repeat-x left center / auto 4px;
+  mask: url('/ikkat-divider.svg') repeat-x left center / auto 4px;
+}
+
+/* Custom scrollbar styles */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+  background: var(--neutral-200);
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--neutral-400);
+  border-radius: 4px;
+}
+
+/* For Firefox */
+.sidebar {
+  /* scrollbar-width: thin; */
+  scrollbar-color: var(--neutral-400) var(--neutral-200);
+  /* Always reserve space for the scrollbar so content doesn't shift
+     when it starts/stops overflowing (e.g. expanding a menu section). */
+  scrollbar-gutter: stable;
+}
+
+/* Renewal saved (developer guide): confetti and the +1, skipped under reduced motion */
+@keyframes renewal-confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(320px) rotate(540deg); opacity: 0; }
+}
+@keyframes renewal-plus-one-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+.renewal-confetti { animation: renewal-confetti-fall 1.8s ease-in forwards; }
+.renewal-plus-one { animation: renewal-plus-one-rise 1.6s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .renewal-confetti, .renewal-plus-one { animation: none; display: none; }
+}
+
+/* Admin console stat cards: the icon shows only when the card is wide enough for it to sit
+   clear of the label and number; narrower cards drop it and give the space back to the text. */
+.stat-card {
+  container-type: inline-size;
+}
+.stat-card-icon {
+  display: none;
+}
+@container (min-width: 184px) {
+  .stat-card-icon {
+    display: grid;
+  }
+  .stat-card-text {
+    padding-right: 40px;
+  }
+}
+
+/* NetraLoader's loading bar: slides left to right while loading, fills once the page is ready */
+.netra-loader-bar {
+  width: 40%;
+  animation: netraLoaderSlide 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.netra-loader-bar.is-done {
+  width: 100%;
+  animation: none;
+  transform: none;
+  transition: width 300ms ease-out;
+}
+@keyframes netraLoaderSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .netra-loader-bar {
+    animation: none;
+    transform: translateX(75%);
+  }
+}
+
+/* Page transitions, matching BimaEndorse (MOTION_AND_SQUIRCLE.md): one easing everywhere.
+   routeEnter: the page fades in from 8px below, 0.4s after a 0.05s delay.
+   staggerContainer + fadeUpItem: its blocks (and card grids marked .stagger) fade up from 10px,
+   0.45s each, starting at 0.1s and 0.06s apart.
+   Fill mode is "backwards" so nothing is left transformed afterwards (a lingering transform would
+   break position: fixed and sticky inside the page). */
+.route-enter {
+  animation: routeEnter 0.4s theme('transitionTimingFunction.out-quint') 0.05s backwards;
+}
+.route-enter > *,
+.stagger > * {
+  animation: fadeUpItem 0.45s theme('transitionTimingFunction.out-quint') backwards;
+}
+.route-enter > :nth-child(1),
+.stagger > :nth-child(1) {
+  animation-delay: 0.10s;
+}
+.route-enter > :nth-child(2),
+.stagger > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+.route-enter > :nth-child(3),
+.stagger > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+.route-enter > :nth-child(4),
+.stagger > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+.route-enter > :nth-child(5),
+.stagger > :nth-child(5) {
+  animation-delay: 0.34s;
+}
+.route-enter > :nth-child(6),
+.stagger > :nth-child(6) {
+  animation-delay: 0.40s;
+}
+.route-enter > :nth-child(7),
+.stagger > :nth-child(7) {
+  animation-delay: 0.46s;
+}
+.route-enter > :nth-child(8),
+.stagger > :nth-child(8) {
+  animation-delay: 0.52s;
+}
+.route-enter > :nth-child(9),
+.stagger > :nth-child(9) {
+  animation-delay: 0.58s;
+}
+.route-enter > :nth-child(10),
+.stagger > :nth-child(10) {
+  animation-delay: 0.64s;
+}
+.route-enter > :nth-child(11),
+.stagger > :nth-child(11) {
+  animation-delay: 0.70s;
+}
+.route-enter > :nth-child(12),
+.stagger > :nth-child(12) {
+  animation-delay: 0.76s;
+}
+.route-enter > :nth-child(n + 13),
+.stagger > :nth-child(n + 13) {
+  animation-delay: 0.76s;
+}
+/* On first load the page renders under NetraLoader: its entrance waits at the first frame (.is-held)
+   and plays as Netrabot starts to dissolve, so the page arrives while Netrabot leaves. */
+.route-enter.is-held,
+.route-enter.is-held > *,
+.route-enter.is-held .stagger > * {
+  animation-play-state: paused;
+}
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fadeUpItem {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-enter,
+  .route-enter > *,
+  .stagger > * {
+    animation: none;
+  }
+}
+
+/* The keyboard focus ring: 2px brand purple, shown only for keyboard focus. .focus-ring sits clear of the
+   control; .focus-ring-inset draws inside it, for rows in a scrolling list where an outside ring is clipped. */
+.focus-ring:focus-visible,
+.focus-ring-inset:focus-visible {
+  outline: 2px solid theme('colors.side.cta');
+  outline-offset: 2px;
+}
+.focus-ring-inset:focus-visible {
+  outline-offset: -2px;
+}
+
+/*
+ * Squircle corners, everywhere (BimaNetra's rule): Figma's 60% corner smoothing is superellipse(2). corner-shape
+ * only changes elements that already have a border-radius, so square ones are untouched; the zero-specificity
+ * :where() lets any component override it. TRUE CIRCLES opt back out (a squircle over a 50% radius isn't a
+ * circle): Tailwind's rounded-full and antd's round parts below, and Stepper's rings in its own module.
+ * Browsers without corner-shape (Safari) ignore it, and get tighter radii instead (the --radius-* set below).
+ */
+:root {
+  --corner-smoothing: superellipse(2);
+  /* Tailwind's rounded-md / lg / xl / 2xl / 3xl read these (tailwind.config) */
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+}
+/* Safari: plain corners at a squircle's radius cut far deeper and read puffy; these give the same visual corner */
+@supports not (corner-shape: superellipse(2)) {
+  :root {
+    --radius-md: 4px;
+    --radius-lg: 7px;
+    --radius-xl: 10px;
+    --radius-2xl: 10px;
+    --radius-3xl: 14px;
+  }
+}
+:where(*, *::before, *::after) {
+  corner-shape: var(--corner-smoothing);
+}
+.rounded-full,
+.bk-tab-dot,
+.ant-segmented,
+.ant-segmented .ant-segmented-item,
+.ant-segmented .ant-segmented-thumb,
+.ant-switch,
+.ant-switch .ant-switch-handle,
+.ant-switch .ant-switch-handle::before,
+.ant-radio-inner,
+.ant-radio-button-wrapper::before,
+.ant-avatar-circle,
+.ant-badge .ant-badge-count,
+.ant-badge .ant-badge-dot,
+.ant-badge-status-dot,
+.ant-slider-handle::before,
+.ant-slider-handle::after,
+.ant-spin-dot-item,
+.ant-timeline-item-head,
+.ant-steps-item-icon {
+  corner-shape: round;
+}
+
+/* .squircle: an element that sets its own Figma radius (--r) and, for Safari, a tighter plain one (--r-flat) that
+   reads like the squircle instead of puffing out. */
+.squircle {
+  border-radius: var(--r, 12px);
+  corner-shape: superellipse(2);
+}
+@supports not (corner-shape: superellipse(2)) {
+  .squircle {
+    border-radius: var(--r-flat, var(--r, 12px));
+  }
+}

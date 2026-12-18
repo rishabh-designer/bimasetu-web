@@ -1,0 +1,69 @@
+:root {
+  --shell: #eef0f4;
+  --bar: #f6f7f9;
+  --ink: #171630;
+  --orange: #f97316;
+  --font:
+    'Anek Latin', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Neutral Colors */
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f7f9;
+  --neutral-100: #f2f3f7;
+  --neutral-200: #e8eaf0;
+  --neutral-300: #d6dae4;
+  --neutral-400: #9a9ab0;
+  --neutral-500: #7a7a92;
+  --neutral-600: #5a5a72;
+  --neutral-700: #45455e;
+  --neutral-800: #2c2b45;
+  --neutral-900: #171630;
+  --neutral-1000: #000000;
+
+  /* Primary Colors */
+  --primary-0: #f6f3fe;
+  --primary-100: #d9cefa;
+  --primary-200: #b5a1f2;
+  --primary-300: #7f5fe6;
+  --primary-400: #4318d4;
+  --primary-500: #3812ba;
+  --primary-600: #2e0fa0;
+  --primary-700: #240c7d;
+  --primary-800: #1a0959;
+  --primary-900: #100536;
+
+  /* Success Colors */
+  --success-0: #eef9e8;
+  --success-100: #d3f0df;
+  --success-200: #bde6ce;
+  --success-300: #6ce9a6;
+  --success-400: #32d583;
+  --success-500: #12b76a;
+  --success-600: #0b7a48;
+  --success-700: #0b7a48;
+  --success-800: #05603a;
+  --success-900: #054f31;
+
+  /* Warning Colors */
+  --warning-0: #fff7e8;
+  --warning-100: #fdefd2;
+  --warning-200: #f7e3be;
+  --warning-300: #f7e3be;
+  --warning-400: #fdb022;
+  --warning-500: #f79009;
+  --warning-600: #dc6803;
+  --warning-700: #b54708;
+  --warning-800: #93370d;
+  --warning-900: #7a2e0e;
+
+  /* Error Colors */
+  --error-0: #ffeded;
+  --error-100: #fee4e2;
+  --error-200: #fbd9d5;
+  --error-300: #fda29b;
+  --error-400: #f97066;
+  --error-500: #f04438;
+  --error-600: #d92d20;
+  --error-700: #b42318;
+  --error-800: #912018;
+  --error-900: #7a271a;
+}

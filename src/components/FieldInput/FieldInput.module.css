@@ -1,0 +1,188 @@
+/* BimaNetra/BimaEndorse field: label row + status-themed wrapper + help row */
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* wrapper — status-themed fill + bottom stroke (~42px) */
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-bottom: 1px solid var(--color-input-stroke);
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+  background: var(--color-card);
+  --field-ink: var(--color-label-basic);
+  --check-ink: var(--color-input-stroke);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  position: relative;
+}
+
+/* Idle (empty, not focused): hairline so the field doesn't read as a divider.
+   The extra half-pixel of padding keeps height fixed when focus brings the full 1px back. */
+.wrapper[data-status='empty']:not(:focus-within) {
+  border-bottom-width: var(--border-hairline);
+  padding-bottom: calc(var(--spacing-12) + 0.5px);
+}
+
+/* Hover darkens the stroke on a neutral (empty) field */
+.wrapper[data-status='empty']:hover {
+  border-bottom-color: var(--color-label-secondary);
+  --check-ink: var(--color-label-secondary);
+}
+
+/* Focus: brand purple stroke + lavender fill */
+.wrapper[data-status='empty']:focus-within {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  --field-ink: var(--color-brand-primary);
+}
+
+/* userFilled: lavender fill, neutral stroke (no color accent when just typed into) */
+.wrapper[data-status='userFilled'] {
+  background: var(--color-input-fill);
+}
+
+/* Error */
+.wrapper[data-status='error'] {
+  border-bottom-color: var(--color-error);
+  background: var(--color-error-subtle);
+  --field-ink: var(--color-error);
+}
+
+/* Locked / disabled */
+.wrapper[data-locked] {
+  --field-ink: var(--color-label-disabled);
+  --check-ink: var(--color-input-stroke);
+  border-bottom-color: var(--color-input-stroke);
+  background: var(--color-fill-disabled);
+}
+
+/* prefix — always tertiary grey + right divider */
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: var(--spacing-8);
+  border-right: 1px solid var(--color-input-stroke);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  cursor: text;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--field-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  /* Match the wrapper's min content height */
+  height: 24px;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
+  opacity: 1;
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.input[data-empty]::placeholder {
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
+}
+
+/* suffix: status icon + optional clear button, all in a row */
+.suffix {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.clearBtn {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: var(--color-input-stroke);
+}
+
+/* Keyboard focus on a select: ring on the whole field, not the trigger */
+.wrapper:has(.selectTrigger:focus-visible) {
+  border-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  outline: none;
+}
+
+.wrapper .selectTrigger:focus-visible {
+  outline: none;
+}
+
+/* DatePicker open (dropdown is a portal; :focus-within won't fire while it's open) */
+.wrapper[data-open] {
+  border-bottom-color: var(--color-brand-primary) !important;
+  border-bottom-width: 1px !important;
+  background: var(--color-input-fill) !important;
+  --field-ink: var(--color-brand-primary);
+  padding-bottom: var(--spacing-12) !important;
+}
+
+/* DatePicker borderless inside the wrapper */
+.pickerInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.pickerInput :global(.ant-picker-input) {
+  display: flex;
+}
+.pickerInput :global(.ant-picker-input > input) {
+  flex: 1;
+  font-size: var(--font-size-200) !important;
+  font-weight: 500 !important;
+  letter-spacing: var(--track-500);
+  color: var(--field-ink) !important;
+  line-height: 1 !important;
+  height: 24px !important;
+}
+.pickerInput :global(.ant-picker-input > input::placeholder) {
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent) !important;
+  font-weight: 500 !important;
+}
+.pickerInput:global(.ant-picker-focused) {
+  box-shadow: none !important;
+}
+
+/* select chevron flips while the option list is open */
+.chevron {
+  display: inline-flex;
+  transition: transform var(--duration-flip) var(--ease-out);
+}
+
+.wrapper[data-open] .chevron {
+  transform: rotate(180deg);
+}

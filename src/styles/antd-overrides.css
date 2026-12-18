@@ -1,0 +1,735 @@
+/* Input */
+/* Remove autocomplete background fill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  box-shadow: 0 0 0 30px white inset !important;
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink) !important;
+}
+
+.ant-input-sm {
+  font-size: 12px !important;
+}
+.ant-input-outlined:focus,
+.ant-input-outlined:focus-within {
+  box-shadow: none;
+}
+.ant-form-item-control-input .ant-input-outlined {
+  box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
+}
+
+/* Form Item */
+.ant-form-item-control-input {
+  border-radius: 4px !important;
+}
+.ant-form-item .ant-form-item-explain-error {
+  font-size: 12px !important;
+  margin-top: 0.2rem;
+}
+
+.ant-form-item .ant-form-item-label {
+  font-weight: 500 !important;
+}
+
+/* Breadcrumb */
+.ant-breadcrumb .ant-breadcrumb-separator {
+  display: flex;
+  align-items: center;
+}
+
+.ant-breadcrumb a {
+  height: auto;
+}
+
+/* Table — the prototype's .t: bar-grey header, ink-2 cells, light rules, 16px card corners */
+.ant-table-wrapper .ant-table {
+  border: 1px solid var(--neutral-200) !important;
+  border-radius: 16px !important;
+  overflow: auto;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--neutral-200) !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  color: var(--neutral-600);
+  vertical-align: middle;
+}
+
+.ant-table-wrapper
+  .ant-table-tbody
+  > tr:not(.ant-table-measure-row):not(:last-child)
+  > td {
+  border-bottom: 1px solid var(--neutral-200) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+/* Fixed row height table — prevents row height jump when toggling edit mode */
+.fixed-row-height .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  height: 84px;
+}
+
+.fixed-row-height-small .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  height: 64px;
+}
+
+.small-table .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  padding: 10px 20px !important;
+}
+
+/* Table Filter */
+.ant-table-wrapper .ant-table-filter-trigger {
+  align-self: center;
+  padding: 6px 8px;
+}
+
+.ant-table-wrapper .ant-table-filter-trigger.active {
+  background-color: #eeefff;
+}
+
+/* Switch */
+.ant-switch.ant-switch-checked {
+  background-color: var(--primary-400) !important;
+}
+
+/* Segmented — the prototype's .pills: pill track, violet when on */
+.ant-segmented {
+  border-radius: 999px !important;
+  border: 1px solid var(--neutral-300);
+  padding: 3px;
+}
+.ant-segmented .ant-segmented-item,
+.ant-segmented .ant-segmented-thumb {
+  border-radius: 999px !important;
+}
+.ant-segmented .ant-segmented-item-label {
+  padding: 0 14px;
+  font-weight: 500;
+}
+.ant-segmented .ant-segmented-item-selected .ant-segmented-item-label {
+  font-weight: 600;
+}
+
+/* Modal — violet title over a rule, footer on the alt card colour */
+.ant-modal .ant-modal-content {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.ant-modal .ant-modal-header {
+  padding: 16px 20px;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.ant-modal .ant-modal-title {
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+}
+.ant-modal .ant-modal-body {
+  padding: 16px 20px;
+}
+.ant-modal .ant-modal-footer {
+  margin: 0 !important;
+  padding: 14px 20px;
+  border-top: 1px solid var(--neutral-200);
+  background: var(--neutral-25);
+}
+/* every modal's close button is the renewals welcome pop-up's: a 28px box, centred on the title's line */
+.ant-modal .ant-modal-close {
+  top: 18px;
+  inset-inline-end: 16px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+}
+
+/* Alerts read like the prototype's notes */
+.ant-alert {
+  border-radius: 16px !important;
+  font-size: 14px;
+}
+.ant-alert-info {
+  background: var(--primary-25) !important;
+  border-color: var(--primary-100) !important;
+}
+.ant-alert-info .ant-alert-icon {
+  color: var(--primary-600) !important;
+}
+
+/* Descriptions: soft labels */
+.ant-descriptions-bordered .ant-descriptions-view {
+  border-radius: 16px !important;
+}
+
+/* Calender */
+.ant-picker-calendar .ant-picker-cell .ant-picker-cell-inner {
+  height: 2.2rem;
+}
+.ant-picker-calendar .ant-select {
+  height: 2rem;
+}
+.ant-picker-calendar.ant-picker-calendar-full .ant-picker-calendar-date-today {
+  border-color: #615bd3 !important;
+}
+.ant-picker-dropdown
+  .ant-picker-cell.ant-picker-cell-hover.ant-picker-cell-selected
+  .ant-picker-cell-inner {
+  background-color: #615bd3 !important;
+}
+
+/* Compact Table for single row display */
+/* .compact-table .ant-table-thead > tr > th {
+  padding: 0.5rem 1rem !important;
+}
+
+.compact-table .ant-table-tbody > tr > td {
+  padding: 0.5rem 1rem !important;
+}
+
+.compact-table .ant-table-wrapper {
+  min-height: auto !important;
+}
+
+.compact-table .ant-table-placeholder {
+  padding: 1rem !important;
+}
+
+.compact-table.ant-table-small .ant-table-thead > tr > th {
+  padding: 0.4rem 0.8rem !important;
+}
+
+.compact-table.ant-table-small .ant-table-tbody > tr > td {
+  padding: 0.4rem 0.8rem !important;
+}
+
+.designs-table .ant-table-thead > tr > th {
+  background-color: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-top: 1px solid #e5e7eb !important;
+  font-weight: 600 !important;
+  color: #6b7280 !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+}
+
+.designs-table .ant-table-tbody > tr > td {
+  padding: 1rem 1.5rem !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  background-color: white !important;
+  color: #111827 !important;
+  font-size: 14px !important;
+}
+
+.designs-table .ant-table-tbody > tr:nth-child(even) > td {
+  background-color: #fafafa !important;
+}
+
+.designs-table .ant-table-tbody > tr:hover > td {
+  background-color: #f9fafb !important;
+}
+
+.designs-table .ant-table-wrapper {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+}
+
+.designs-table .ant-table {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.designs-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+.ant-input,
+.ant-select-selector {
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
+}
+
+.ant-input:hover,
+.ant-select-selector:hover {
+  border-color: #9ca3af !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important;
+}
+
+.ant-select-selection-placeholder,
+.ant-input::placeholder {
+  color: #9ca3af !important;
+  font-size: 14px !important;
+}
+
+.ant-form-item {
+  margin-bottom: 1.25rem !important;
+}
+
+.ant-form-item-label {
+  padding-bottom: 0.5rem !important;
+} */
+
+/* Radio buttons read as the prototype's .seg: the chosen one is solid violet */
+.ant-radio-button-wrapper {
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: var(--primary-400) !important;
+  border-color: var(--primary-400) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+  background-color: var(--primary-400) !important;
+}
+
+/* a table inside a card fills it, as in the prototype (no second frame) */
+.rounded-xl > .ant-table-wrapper .ant-table,
+.rounded-xl .ant-tabs .ant-table-wrapper .ant-table {
+  border-radius: 12px !important;
+}
+
+/* BimaEndorse's detail tabs (ticket page): flat 14px/500 tabs on one rule, the open one brand on a 8% brand
+   wash with a 2px brand underline; an inactive tab gets a lavender underline and brand text on hover.
+   Every tab bar in the app uses it (body raises it above antd's own tab rules). */
+body .ant-tabs > .ant-tabs-nav {
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+body .ant-tabs > .ant-tabs-nav::before {
+  border-bottom: 1px solid #e6e8ea !important;
+}
+body .ant-tabs .ant-tabs-nav-list {
+  gap: 4px;
+  /* tabs sit on the rule, so the open tab's underline lands on it */
+  align-items: flex-end;
+}
+body .bk-tabs .ant-tabs-nav-wrap {
+  justify-content: flex-end;
+}
+/* the open tab draws its own underline (below); antd's sliding ink bar would be a second line */
+body .ant-tabs .ant-tabs-ink-bar {
+  display: none;
+}
+/* .ant-tabs-nav in the selector outranks antd's size rules (.ant-tabs-small > .ant-tabs-nav .ant-tabs-tab),
+   which would otherwise reset the first tab to 8px 0 padding */
+body .ant-tabs .ant-tabs-nav .ant-tabs-tab,
+body .ant-tabs .ant-tabs-nav .ant-tabs-tab + .ant-tabs-tab {
+  height: 40px;
+  margin: 0 !important;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #1c1d1f;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+body .ant-tabs .ant-tabs-tab .ant-tabs-tab-btn {
+  color: inherit;
+  font-weight: 500;
+}
+/* .ant-tabs-nav and :nth-child(n) match the base rule's weight (its "+ .ant-tabs-tab" would otherwise win
+   on every tab after the first, leaving the open one with no wash or underline) */
+body .ant-tabs .ant-tabs-nav .ant-tabs-tab:nth-child(n):not(.ant-tabs-tab-active):hover {
+  border-bottom-color: #d1c6ff;
+  color: #4100cf;
+}
+body .ant-tabs .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active:nth-child(n) {
+  background: rgba(65, 0, 207, 0.08);
+  border-bottom-color: #4100cf;
+  color: #4100cf;
+}
+body .ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #4100cf;
+  font-weight: 500;
+}
+/* the red dot: something on this tab is waiting on you */
+.bk-tab-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #f10000;
+}
+body .ant-tabs .ant-tabs-tab-active .bk-tab-dot {
+  display: none;
+}
+
+/* No Regular in the type system: antd's parts that hard-code a normal (400) weight read Medium */
+.ant-input-group .ant-input-group-addon,
+.ant-select .ant-select-selection-item,
+.ant-select .ant-select-selection-placeholder,
+.ant-select-dropdown .ant-select-item,
+.ant-select-dropdown .ant-select-item-empty,
+.ant-descriptions .ant-descriptions-item-label,
+.ant-descriptions .ant-descriptions-item-content,
+.ant-tabs-dropdown .ant-tabs-dropdown-menu-item,
+.ant-badge .ant-badge-count,
+.ant-popover,
+.ant-popconfirm .ant-popconfirm-message .ant-popconfirm-title:only-child,
+.ant-picker-dropdown .ant-picker-cell,
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item,
+.ant-table-wrapper .ant-table-tbody > tr > td,
+.ant-form-item .ant-form-item-label > label,
+.ant-radio-wrapper,
+.ant-checkbox-wrapper,
+.ant-tooltip .ant-tooltip-inner,
+.ant-message .ant-message-notice-content,
+.ant-input,
+.ant-input-number .ant-input-number-input,
+.ant-picker .ant-picker-input > input {
+  font-weight: 500;
+}
+
+/* Spinners: NetraBot (set in App.tsx) instead of antd's dots. antd sizes and centres its dot box
+   for 20px; give the 40px bot its own box and centre that. */
+.ant-spin .ant-spin-dot.netra-spin {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  transform: none;
+  animation: none;
+}
+.ant-spin-nested-loading > div > .ant-spin .ant-spin-dot.netra-spin {
+  margin: -20px;
+}
+
+/* antd's own buttons, as Peetal DSL draws them (the token side is in theme/antd.tsx): squircle corners,
+   a violet glow on hover (Fill 48%, Ghost 16%), and keyboard focus as a 4px ring inside the edge */
+.ant-btn {
+  corner-shape: superellipse(2);
+}
+.ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover {
+  box-shadow: 0 0 16px #4100cf7a;
+}
+.ant-btn.ant-btn-default:not(:disabled):not(.ant-btn-dangerous):hover {
+  box-shadow: 0 0 16px #4100cf29;
+}
+.ant-btn:not(.ant-btn-link):not(.ant-btn-text):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #e8e2ff;
+}
+
+/*
+ * .netra-form: a form whose fields look and behave like BimaNetra's checkout (its InteractiveInput,
+ * size lg, underline variant). Pair it with <Form variant="underlined"> and a requiredMark that puts
+ * the star after the question. Used by New opportunity.
+ *  - the question: 14px Medium ink, 12px above and below, 8px in
+ *  - the field: white, 12px padding, 6px top corners, a hairline grey underline (#A9ACB1 at 56%);
+ *    hover darkens it, focus turns it violet with a faint violet wash and violet text; an error
+ *    turns both red
+ *  - the typed value 14px Medium; the placeholder 12px Medium, #A9ACB1 at 48%
+ *  - the help line under it: 12px Medium #A9ACB1, 8px in
+ */
+.netra-form .ant-form-item {
+  margin-bottom: 16px;
+}
+.netra-form .ant-form-item .ant-form-item-label {
+  padding: 8px !important;
+  line-height: 1 !important;
+}
+.netra-form .ant-form-item .ant-form-item-label > label {
+  height: auto;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1;
+  color: theme('colors.side.ink') !important;
+}
+.netra-form .ant-input-underlined,
+.netra-form .ant-input-affix-wrapper.ant-input-underlined,
+.netra-form .ant-select-underlined .ant-select-selector {
+  height: auto !important;
+  min-height: 48px;
+  padding: 8px 30px 8px 8px !important;
+  border: 0 !important;
+  border-bottom: 0.5px solid rgb(169 172 177 / 0.56) !important;
+  border-radius: 6px 6px 0 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: theme('colors.side.ink');
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+/* the select's text sits in the padded box, not antd's own 30px line */
+.netra-form .ant-select-underlined .ant-select-selection-wrap,
+.netra-form .ant-select-underlined .ant-select-selection-item,
+.netra-form .ant-select-underlined .ant-select-selection-placeholder,
+.netra-form .ant-select-underlined .ant-select-selection-search-input {
+  height: 24px !important;
+  line-height: 24px !important;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+.netra-form .ant-select-underlined .ant-select-selection-search {
+  inset-inline-start: 8px !important;
+  inset-inline-end: 36px !important;
+  top: 8px !important;
+}
+.netra-form .ant-select-underlined .ant-select-arrow {
+  inset-inline-end: 8px;
+  color: theme('colors.side.faint');
+}
+.netra-form .ant-input-underlined:hover,
+.netra-form .ant-select-underlined:hover .ant-select-selector {
+  border-bottom-color: theme('colors.side.muted') !important;
+}
+/* outer .ant-select wrapper must never carry a border — the underline lives only on the inner selector */
+.netra-form .ant-select-underlined {
+  border: none !important;
+  box-shadow: none !important;
+}
+/* :focus-within must NOT match the outer .ant-select wrapper (it has ant-input-underlined too),
+   otherwise the selector gets the border AND the wrapper gets it = double underline */
+.netra-form .ant-input-underlined:not(.ant-select-underlined):focus,
+.netra-form .ant-input-underlined:not(.ant-select-underlined):focus-within,
+.netra-form .ant-select-underlined.ant-select-focused .ant-select-selector,
+.netra-form .ant-select-underlined.ant-select-open .ant-select-selector {
+  border-bottom: 1px solid theme('colors.side.cta') !important;
+  background: rgb(65 0 207 / 0.02) !important;
+  color: theme('colors.side.cta');
+  box-shadow: none !important;
+}
+.netra-form .ant-select-underlined.ant-select-focused .ant-select-selection-item {
+  color: theme('colors.side.cta');
+}
+/* success = value filled; :has(.ant-select-selection-item) prevents it firing on empty fields
+   (antd sets ant-select-status-success even before a value is chosen) */
+.netra-form .ant-select-underlined.ant-select-status-success:has(.ant-select-selection-item) .ant-select-selector {
+  border-bottom: 1px solid theme('colors.side.cta') !important;
+  background: rgb(65 0 207 / 0.02) !important;
+  box-shadow: none !important;
+}
+.netra-form .ant-select-underlined.ant-select-status-success:has(.ant-select-selection-item) .ant-select-selection-item {
+  color: theme('colors.side.cta');
+}
+.netra-form .ant-input-underlined.ant-input-status-error,
+.netra-form .ant-select-underlined.ant-select-status-error .ant-select-selector {
+  border-bottom: 1px solid theme('colors.side.alert') !important;
+  background: rgb(241 0 0 / 0.05) !important;
+  color: theme('colors.side.alert');
+}
+.netra-form .ant-input-underlined[disabled] {
+  color: theme('colors.side.muted');
+  background: theme('colors.side.canvas') !important;
+}
+.netra-form .ant-input::placeholder,
+.netra-form .ant-select-underlined .ant-select-selector .ant-select-selection-placeholder {
+  color: rgb(169 172 177 / 0.48) !important;
+  font-size: 16px !important;
+  font-weight: 500;
+}
+.netra-form .ant-form-item-control-input {
+  margin-bottom: 4px;
+}
+.netra-form .ant-form-item-additional {
+  margin-top: 0 !important;
+}
+/* underlined Select selector overflows 8px below control-input; compensate so help text clears it */
+.netra-form .ant-form-item-control:has(.ant-select-underlined) .ant-form-item-additional {
+  margin-top: 12px !important;
+}
+/* Remove antd's success-state purple styling from underlined selects when not focused */
+.netra-form .ant-select-underlined.ant-select-status-success:not(.ant-select-focused) .ant-select-selector {
+  border-bottom-color: rgb(169 172 177 / 0.56) !important;
+  background-color: transparent !important;
+}
+.netra-form .ant-select-underlined.ant-select-status-success:not(.ant-select-focused) .ant-select-selection-item {
+  color: rgb(28, 29, 31) !important;
+}
+.netra-form .ant-form-item-explain,
+.netra-form .ant-form-item-extra {
+  min-height: 24px;
+  padding: 0px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: theme('colors.side.faint');
+}
+.netra-form .ant-form-item-explain-error {
+  color: theme('colors.side.error-ink');
+}
+
+/*
+ * Every dropdown, BimaNetra's way (its quotes-page Sorting / Filtering field and SelectMenu list). Same look for
+ * every role, since it's all antd's Select.
+ *  - A filter dropdown (any Select outside a form field: Opportunities' stage / product / sort, etc.) is an
+ *    underlined field that always reads filled: a faint violet wash, a violet hairline underline, 14px violet
+ *    text; hover and focus deepen the wash, and the chevron turns over while it's open. Selects inside forms keep
+ *    their form field (.netra-form or the default box); pagination's page-size picker is left alone.
+ *  - Every option list: a white card, 4px in, 12px corners, a hairline and a soft raised shadow; 40px rows of
+ *    14px grey text (tokens in theme/antd.tsx) with a round tick on the right, green on the picked option.
+ * Setu's own <Dropdown> (components/Dropdown) draws the same thing without antd.
+ */
+.ant-select-outlined:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer):not(.ant-select-customize-input)
+  .ant-select-selector {
+  border: 0 !important;
+  border-bottom: 0.5px solid theme('colors.side.cta') !important;
+  border-radius: 0 !important;
+  background: rgb(65 0 207 / 0.02) !important;
+  box-shadow: none !important;
+  padding-inline: 12px !important;
+  transition: background 0.15s ease;
+}
+.ant-select-outlined:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer):not(.ant-select-customize-input):hover
+  .ant-select-selector,
+.ant-select-outlined.ant-select-focused:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer)
+  .ant-select-selector,
+.ant-select-outlined.ant-select-open:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer)
+  .ant-select-selector {
+  background: theme('colors.side.track') !important;
+}
+/* keyboard focus: the underline thickens to 1px, drawn inside so nothing shifts */
+.ant-select-outlined.ant-select-focused:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer)
+  .ant-select-selector {
+  box-shadow: inset 0 -0.5px 0 theme('colors.side.cta') !important;
+}
+.ant-select-outlined:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer) .ant-select-selection-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: theme('colors.side.cta');
+}
+.ant-select-outlined:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer)
+  .ant-select-selection-placeholder {
+  /* "Any stage", "Any product": a filter's empty choice still reads as its value, as on Netra */
+  font-size: 14px;
+  font-weight: 500;
+  color: theme('colors.side.cta') !important;
+}
+.ant-select-outlined:not(.ant-select-in-form-item):not(.ant-pagination-options-size-changer) .ant-select-arrow {
+  color: theme('colors.side.faint');
+  inset-inline-end: 12px;
+}
+/* every select's chevron is Netra's (its Chevron icon): a thin 1.5 round stroke in a 14px box, grey, drawn as a
+   mask in place of antd's filled DownOutlined */
+.ant-select .ant-select-arrow .anticon-down {
+  width: 14px;
+  height: 14px;
+  background-color: theme('colors.side.faint');
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ant-select .ant-select-arrow .anticon-down svg {
+  display: none;
+}
+/* every select's chevron turns over while its list is open (Netra's 0.25s flip) */
+.ant-select .ant-select-arrow .anticon {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ant-select-open .ant-select-arrow .anticon-down {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ant-select .ant-select-arrow .anticon {
+    transition: none;
+  }
+}
+
+/* the option list */
+.ant-select-dropdown {
+  padding: 4px !important;
+  border: 0.5px solid theme('colors.side.card');
+  border-radius: 12px !important;
+  box-shadow: 0 0 12px rgb(169 172 177 / 0.24) !important;
+}
+.ant-select-dropdown .ant-select-item-option {
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  color: theme('colors.side.muted');
+  font-weight: 500;
+}
+/* antd's own tick (multi-select) gives way to Netra's round one, on every row */
+.ant-select-dropdown .ant-select-item-option-state {
+  display: none;
+}
+.ant-select-dropdown .ant-select-item-option::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23A9ACB18F'/%3E%3Cpath d='m4.8 8.2 2 2 4-4.4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ant-select-dropdown .ant-select-item-option-selected::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2300B200'/%3E%3Cpath d='m4.8 8.2 2 2 4-4.4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ant-select-dropdown .ant-select-item-option-disabled::after {
+  opacity: 0.4;
+}
+
+/* search boxes read at 14px, like the filter dropdowns and chips they sit with */
+body .ant-input-search .ant-input-affix-wrapper .ant-input,
+body .ant-input-search .ant-input,
+body .ant-input-search .ant-input::placeholder {
+  font-size: 14px;
+}
+
+/* Select dropdown: tighter group labels with breathing room before each new group */
+.ant-select-dropdown .ant-select-item-group {
+  height: 28px;
+  min-height: 28px;
+  line-height: 28px;
+}
+/* push every group label (except the very first) away from the option above it */
+.ant-select-dropdown .ant-select-item-group:not(:first-child) {
+  margin-top: 8px;
+}
+
+/*
+ * netra-form + custom FieldInput/FieldSelect:
+ * Reset antd Form.Item control wrapper so it doesn't interfere with our components.
+ * FieldInput handles its own wrapper styling; antd only manages label + error message.
+ */
+.netra-form .ant-form-item-control-input {
+  min-height: 0;
+  border-radius: 0 !important;
+  margin-bottom: 2px;
+}
+.netra-form .ant-form-item-control-input-content {
+  display: flex;
+  flex-direction: column;
+}
+.netra-form .ant-form-item-additional,
+.netra-form .ant-form-item-extra {
+  margin-top: 2px !important;
+  padding: 0 8px;
+  min-height: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #a9acb1;
+  line-height: 1.4;
+}
+.netra-form .ant-form-item-explain-error {
+  padding: 0 8px;
+  min-height: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* DatePicker is now a custom FieldDatePicker component — no antd-level override needed */

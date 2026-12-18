@@ -1,0 +1,298 @@
+/*
+ * Stepper styles: BimaNetra's checkout stepper (CheckoutStepper + StepPill, Figma 484:25864), at its compact
+ * (phone) sizes so a dozen steps share a row; the row scrolls sideways if they still don't fit.
+ *
+ * Colours come from the Tailwind palette (src/theme/colors.ts) through theme(). Every size, colour and timing
+ * is a --stepper-* custom property. The defaults sit in :where(), which adds no specificity, so a class or
+ * style passed to <Stepper> overrides any of them whatever order the CSS loads in.
+ */
+:where(.stepper) {
+  /* sizes */
+  --stepper-gap: 12px; /* between steps */
+  --stepper-bar-gap: theme('spacing.2'); /* pill to bar */
+  --stepper-pill-height: theme('spacing.6');
+  --stepper-pill-padding: theme('spacing[1.5]') theme('spacing.1');
+  --stepper-pill-gap: 2px; /* glyph to label */
+  --stepper-glyph-size: theme('spacing.3');
+  --stepper-tick-size: calc(
+    var(--stepper-glyph-size) * 5 / 6
+  ); /* the tick inside a done ring */
+  --stepper-label-size: theme('fontSize.xs');
+  --stepper-label-size-upcoming: theme('fontSize.xs'); /* same 12px as done/current */
+  --stepper-bar-height: 3px;
+  --stepper-scroll-room: theme(
+    'spacing.1'
+  ); /* under the row, for a sideways scrollbar */
+  --stepper-border-width: theme('borderWidth.hairline');
+  --stepper-ring-width: 0.533px; /* BimaNetra's 0.53 stroke at 12px */
+  --stepper-current-fill: 50%; /* the step you're on is part-way */
+
+  /* colours */
+  --stepper-label: theme('colors.side.muted');
+  --stepper-label-current: theme('colors.side.ink');
+  --stepper-label-upcoming: theme('colors.side.faint / 90%');
+  --stepper-current-border: theme('colors.side.focus');
+  --stepper-current-top: theme('colors.neutral.0');
+  --stepper-current-bottom: theme('colors.side.track');
+  --stepper-current-mark: theme('colors.side.cta');
+  --stepper-done-border: theme('colors.side.success-border');
+  --stepper-done-top: theme('colors.neutral.0');
+  --stepper-done-bottom: theme('colors.side.success-subtle');
+  --stepper-done-mark: theme('colors.side.success');
+  --stepper-upcoming-border: theme('colors.side.divider');
+  --stepper-upcoming-top: theme('colors.side.canvas');
+  --stepper-upcoming-bottom: theme('colors.side.card');
+  --stepper-upcoming-mark: theme('colors.side.faint / 56%');
+  --stepper-bar: theme('colors.side.card');
+  --stepper-bar-shadow: 0 2px 16px theme('colors.side.faint / 24%');
+
+  /* motion: the bar fills in after the page settles */
+  --stepper-fill-duration: 0.9s;
+  --stepper-fill-delay: 0.3s;
+  --stepper-fill-delay-done: 0.1s;
+  --stepper-ease: theme('transitionTimingFunction.out-quint');
+}
+
+/* carousel wrapper: clips the list and positions the arrow buttons */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+/* left/right fade gradients — appear when scroll is possible in that direction */
+.carousel::before,
+.carousel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 48px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.carousel::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, transparent);
+}
+.carousel::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, transparent);
+}
+.carousel[data-fade-left]::before {
+  opacity: 1;
+}
+.carousel[data-fade-right]::after {
+  opacity: 1;
+}
+.carousel:not(:hover) .arrow {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arrow {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  corner-shape: round;
+  background: theme('colors.neutral.0');
+  box-shadow: 0 1px 6px theme('colors.side.faint / 32%');
+  color: theme('colors.side.ink');
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.1s ease;
+}
+.arrow:hover {
+  background: theme('colors.side.canvas');
+}
+.arrowLeft {
+  left: -12px;
+}
+.arrowRight {
+  right: -12px;
+}
+/* hidden when at the scroll boundary — still in the DOM so layout doesn't jump */
+.arrowHidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--stepper-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0 3px var(--stepper-scroll-room) 0;
+  list-style: none;
+  overflow-x: auto;
+}
+/* carousel mode: hide the browser scrollbar; arrows take over navigation */
+.stepperCarousel {
+  scrollbar-width: none;
+}
+.stepperCarousel::-webkit-scrollbar {
+  display: none;
+}
+/* each step takes exactly 1/6 of the wrapper width so the 7th+ step overflows */
+.stepperCarousel > * {
+  flex: 0 0 var(--carousel-step-w) !important;
+  min-width: var(--carousel-step-w) !important;
+}
+
+.step {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stepper-bar-gap);
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stepper-pill-gap);
+  min-height: var(--stepper-pill-height);
+  padding: var(--stepper-pill-padding);
+  border: var(--stepper-border-width) solid var(--stepper-current-border);
+  border-radius: theme('borderRadius.full');
+  corner-shape: round;
+  background: linear-gradient(
+    to bottom,
+    var(--stepper-current-top),
+    var(--stepper-current-bottom)
+  );
+  cursor: default;
+}
+.pill[data-state='done'] {
+  border-color: var(--stepper-done-border);
+  background: linear-gradient(
+    to bottom,
+    var(--stepper-done-top),
+    var(--stepper-done-bottom)
+  );
+}
+.pill[data-state='upcoming'] {
+  border-color: var(--stepper-upcoming-border);
+  background: linear-gradient(
+    to bottom,
+    var(--stepper-upcoming-top),
+    var(--stepper-upcoming-bottom)
+  );
+}
+
+.label {
+  display: inline-block;
+  padding-right: 4px;
+  font-size: var(--stepper-label-size);
+  font-weight: theme('fontWeight.medium');
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--stepper-label);
+}
+.pill[data-state='current'] .label {
+  color: var(--stepper-label-current);
+}
+.pill[data-state='upcoming'] .label {
+  font-size: var(--stepper-label-size-upcoming);
+  color: var(--stepper-label-upcoming);
+}
+
+/* done: a tick in a green ring */
+.ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--stepper-glyph-size);
+  height: var(--stepper-glyph-size);
+  margin-right: 4px;
+  border: var(--stepper-ring-width) solid var(--stepper-done-border);
+  border-radius: 50%;
+  corner-shape: round;
+  color: var(--stepper-done-mark);
+}
+.ring > svg {
+  display: block;
+  width: var(--stepper-tick-size);
+  height: var(--stepper-tick-size);
+}
+
+/* current and upcoming: a dot in a ring */
+.dot {
+  flex-shrink: 0;
+  width: var(--stepper-glyph-size);
+  height: var(--stepper-glyph-size);
+  margin-right: 4px;
+}
+.dot rect {
+  stroke-width: var(--stepper-ring-width);
+  vector-effect: non-scaling-stroke; /* the ring stays hairline at any glyph size */
+}
+.dot[data-state='current'] rect {
+  stroke: var(--stepper-current-border);
+}
+.dot[data-state='current'] circle {
+  fill: var(--stepper-current-mark);
+}
+.dot[data-state='upcoming'] rect {
+  stroke: var(--stepper-upcoming-mark);
+}
+.dot[data-state='upcoming'] circle {
+  fill: var(--stepper-upcoming-mark);
+}
+
+/* the bar under each pill: green when done, part-filled purple on the current step */
+.bar {
+  position: relative;
+  width: 100%;
+  height: var(--stepper-bar-height);
+  overflow: hidden;
+  border-radius: theme('borderRadius.full');
+  corner-shape: round;
+  background: var(--stepper-bar);
+  box-shadow: var(--stepper-bar-shadow);
+}
+.fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: theme('borderRadius.full');
+  corner-shape: round;
+  background: var(--stepper-current-mark);
+  animation: grow var(--stepper-fill-duration) var(--stepper-ease)
+    var(--stepper-fill-delay) both;
+}
+.fill[data-state='done'] {
+  --stepper-fill-to: 100%;
+  background: var(--stepper-done-mark);
+  animation-delay: var(--stepper-fill-delay-done);
+}
+.fill[data-state='current'] {
+  --stepper-fill-to: var(--stepper-current-fill);
+}
+.fill[data-state='upcoming'] {
+  animation: none;
+}
+@keyframes grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--stepper-fill-to, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

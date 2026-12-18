@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bimasetu-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5180
+    },
+    {
+      "name": "bimasetu-web-devapi",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:remote"],
+      "port": 5180
+    }
+  ]
+}
