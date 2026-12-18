@@ -50,9 +50,11 @@ const requiredMark = (
 export default function NewOpportunityButton({
   onCreated,
   onAccount,
+  size = 'sm',
 }: {
   onCreated?: () => void;
   onAccount?: OnAccount;
+  size?: 'sm' | 'md';
 }) {
   const op = useNewOpportunity(onCreated, onAccount);
   if (!op.canCreate) return null;
@@ -60,7 +62,7 @@ export default function NewOpportunityButton({
     <>
       {/* Peetal Small Fill: the BimaEndorse "Create Ticket" size; the plus trails the label */}
       <Button
-        size="sm"
+        size={size}
         icon={<PlusOutlined />}
         iconPosition="right"
         onClick={op.open}

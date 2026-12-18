@@ -136,19 +136,20 @@ export default function KycModal({
   const simulated = [pan, second].some((s) => s && s.read.simulated?.length);
   const gstAddressRead = !byAadhaar && !!second?.read.gstAddress;
   const slot = (type: KycDocType, label: string, hint: string, value: Slot) => (
-    <div className="mb-3 rounded-lg border border-neutral-200 p-3">
-      <div className="mb-1 text-sm font-medium text-neutral-800">{label}</div>
+    <div className="mb-3">
+      <div className="mb-1.5 text-sm font-semibold text-neutral-700">{label}</div>
       {value ? (
-        <div className="flex items-center justify-between gap-2 text-sm">
+        <div
+          className="flex items-center justify-between gap-2 rounded-3xl border border-dashed px-4 py-3 text-sm"
+          style={{ borderColor: '#4100CF', background: 'linear-gradient(to bottom, #fff, rgba(65,0,207,0.04))' }}
+        >
           <span>
             <CheckCircleFilled className="text-success-500" />{' '}
             {value.doc.fileName}
             <span className="ml-2 text-xs text-neutral-500">
               read:{' '}
               {value.read.found.length || value.read.simulated?.length
-                ? [...value.read.found, ...(value.read.simulated || [])].join(
-                    ', ',
-                  )
+                ? [...value.read.found, ...(value.read.simulated || [])].join(', ')
                 : 'nothing - type what the document shows'}
             </span>
           </span>
@@ -157,32 +158,31 @@ export default function KycModal({
             showUploadList={false}
             beforeUpload={(f) => upload(type, f)}
           >
-            <Button
-              size="sm"
-              variant="link-neutral"
-              loading={uploading === type}
-            >
+            <Button size="sm" variant="link-neutral" loading={uploading === type}>
               Replace
             </Button>
           </Upload>
         </div>
       ) : (
-        <Upload.Dragger
+        <Upload
           accept=".pdf,.png,.jpg,.jpeg"
           showUploadList={false}
           beforeUpload={(f) => upload(type, f)}
           disabled={!!uploading}
         >
-          <div className="py-2 text-sm">
-            <UploadOutlined />{' '}
-            {uploading === type
-              ? 'Uploading and reading…'
-              : `Upload the ${label.toLowerCase()}`}
+          <div
+            className="flex cursor-pointer flex-col items-center gap-1.5 rounded-3xl border border-dashed py-6 text-center transition-shadow"
+            style={{ borderColor: '#4100CF', background: 'linear-gradient(to bottom, #fff, rgba(65,0,207,0.04))' }}
+          >
+            <UploadOutlined style={{ color: '#4100CF', fontSize: 16 }} />
+            <div className="text-sm font-semibold" style={{ color: '#4100CF' }}>
+              {uploading === type ? 'Uploading and reading…' : `Upload the ${label.toLowerCase()}`}
+            </div>
             <div className="text-xs text-neutral-500">
               {hint} · PDF, PNG or JPEG, up to 10 MB
             </div>
           </div>
-        </Upload.Dragger>
+        </Upload>
       )}
     </div>
   );

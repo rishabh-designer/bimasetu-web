@@ -1,6 +1,6 @@
 import { Alert, Skeleton } from 'antd';
 import VaatunDeskTable from './VaatunDeskTable';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Chip } from '../../components/Chips';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
@@ -103,66 +103,65 @@ function DeskTable({ rows, tab }: { rows: PostPaymentDeskItem[]; tab: CopyTab })
         }
       />
     );
+  const COLS = 'grid-cols-[minmax(140px,2fr)_minmax(120px,1.5fr)_minmax(100px,1.5fr)_minmax(100px,1fr)_minmax(90px,1fr)_minmax(90px,1fr)_minmax(120px,1.5fr)]';
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="text-left text-xs font-medium text-neutral-500">
-            <th className="px-3 py-2">Opportunity</th>
-            <th className="px-3 py-2">Account</th>
-            <th className="px-3 py-2">Insurer</th>
-            <th className="px-3 py-2">Owner</th>
-            <th className="px-3 py-2">Paid</th>
-            <th className="px-3 py-2">{tab === 'SENT' ? 'Sent' : 'Waiting since'}</th>
-            <th className="px-3 py-2">Copy</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr
-              key={r.id}
-              onClick={() => openOpportunity(rows.map(toOpportunityQueueItem), r.id)}
-              className="cursor-pointer border-0 border-t border-solid border-neutral-100 hover:bg-neutral-25"
-            >
-              <td className="px-3 py-2">
-                <div className="font-semibold text-primary-400">{r.code}</div>
-                <div className="text-xs text-neutral-500">{r.product}</div>
-              </td>
-              <td className="px-3 py-2">{toTitleCase(r.accountName)}</td>
-              <td className="px-3 py-2">{r.insurer}</td>
-              <td className="px-3 py-2">{r.ownerName || '-'}</td>
-              <td className="px-3 py-2">
-                {fmtDate(r.paidAt)}
-                {r.paidAmount ? (
-                  <div className="text-xs text-neutral-500">{inr(r.paidAmount)}</div>
-                ) : null}
-              </td>
-              <td className="px-3 py-2">{fmtDate(r.waitingSince)}</td>
-              <td className="px-3 py-2">
-                {r.copy?.status === 'UPLOADED' ? (
-                  <span>
-                    <Chip tone={(AI_CHIP[r.copy.aiStatus || ''] || { tone: 'blue' }).tone}>
-                      {(AI_CHIP[r.copy.aiStatus || ''] || { text: 'AI Entry is reading' }).text}
-                    </Chip>
-                    {r.copy.policyNumber && (
-                      <div className="mt-0.5 text-xs text-neutral-500">Policy {r.copy.policyNumber}</div>
-                    )}
-                  </span>
-                ) : r.query ? (
-                  <span title={r.query.question}>
-                    <Chip tone="amber">Asked the owner</Chip>
-                    <div className="mt-0.5 line-clamp-1 max-w-xs text-xs text-neutral-500">{r.query.question}</div>
-                  </span>
-                ) : tab === 'SENT' ? (
-                  <Chip tone="green">Sent</Chip>
-                ) : (
-                  <Chip>To upload</Chip>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="-m-2 overflow-x-auto p-2">
+      <div role="table" className="flex min-w-[800px] flex-col gap-2">
+        <div role="row" style={{'--r':'12px','--r-flat':'7px'} as React.CSSProperties} className={`squircle grid gap-3 ${COLS} items-center whitespace-nowrap bg-side-bar p-3 text-sm font-semibold leading-[21px] text-side-ink`}>
+          <span role="columnheader">Opportunity</span>
+          <span role="columnheader">Account</span>
+          <span role="columnheader">Insurer</span>
+          <span role="columnheader">Owner</span>
+          <span role="columnheader">Paid</span>
+          <span role="columnheader">{tab === 'SENT' ? 'Sent' : 'Waiting since'}</span>
+          <span role="columnheader">Copy</span>
+        </div>
+        {rows.map((r) => (
+          <div
+            role="row"
+            key={r.id}
+            tabIndex={0}
+            onClick={() => openOpportunity(rows.map(toOpportunityQueueItem), r.id)}
+            onKeyDown={(e) => e.key === 'Enter' && openOpportunity(rows.map(toOpportunityQueueItem), r.id)}
+            style={{'--r':'12px','--r-flat':'7px'} as React.CSSProperties}
+            className={`squircle grid gap-3 ${COLS} cursor-pointer items-center border-hairline border-solid border-transparent p-3 outline-none transition-[background-color,border-color,box-shadow] duration-150 hover:border-neutral-0 hover:bg-neutral-0 hover:shadow-glow focus-visible:border-neutral-0 focus-visible:bg-neutral-0 focus-visible:shadow-glow`}
+          >
+            <div role="cell" className="min-w-0">
+              <div className="text-sm font-semibold leading-snug text-side-cta">{r.code}</div>
+              <div className="text-xs font-medium text-side-muted">{r.product}</div>
+            </div>
+            <div role="cell" className="min-w-0 text-sm">{toTitleCase(r.accountName)}</div>
+            <div role="cell" className="min-w-0 text-sm">{r.insurer}</div>
+            <div role="cell" className="min-w-0 text-sm">{r.ownerName || '-'}</div>
+            <div role="cell" className="min-w-0 text-sm">
+              {fmtDate(r.paidAt)}
+              {r.paidAmount && <div className="text-xs text-side-muted">{inr(r.paidAmount)}</div>}
+            </div>
+            <div role="cell" className="min-w-0 text-sm">{fmtDate(r.waitingSince)}</div>
+            <div role="cell" className="min-w-0">
+              {r.copy?.status === 'UPLOADED' ? (
+                <span>
+                  <Chip tone={(AI_CHIP[r.copy.aiStatus || ''] || { tone: 'blue' }).tone}>
+                    {(AI_CHIP[r.copy.aiStatus || ''] || { text: 'AI Entry is reading' }).text}
+                  </Chip>
+                  {r.copy.policyNumber && (
+                    <div className="mt-0.5 text-xs text-side-muted">Policy {r.copy.policyNumber}</div>
+                  )}
+                </span>
+              ) : r.query ? (
+                <span title={r.query.question}>
+                  <Chip tone="amber">Asked the owner</Chip>
+                  <div className="mt-0.5 line-clamp-1 max-w-xs text-xs text-side-muted">{r.query.question}</div>
+                </span>
+              ) : tab === 'SENT' ? (
+                <Chip tone="green">Sent</Chip>
+              ) : (
+                <Chip>To upload</Chip>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

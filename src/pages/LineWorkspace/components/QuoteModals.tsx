@@ -538,11 +538,11 @@ export function ConfirmModal({
             </>
           )}
           {picked.realtimeIssuance && (
-            <div className="mt-3 flex gap-3 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3">
-              <Info size={16} className="mt-0.5 shrink-0 text-brand-700" aria-hidden />
+            <div className="mt-3 flex gap-2 rounded-lg border border-side-success-border bg-side-success-subtle px-4 py-3">
+              <Info size={16} className="mt-0.5 shrink-0 text-side-success" aria-hidden />
               <div>
-                <div className="text-sm font-semibold text-brand-900">Instant purchase</div>
-                <div className="mt-0.5 text-xs text-neutral-600">
+                <div className="text-sm font-semibold text-side-success">Instant purchase</div>
+                <div className="mt-0.5 text-xs text-neutral-700">
                   {`You generate and send ${picked.insurerName}'s payment link from the opportunity. Payment is detected automatically and the policy comes back from the insurer - no payment ticket, no post-purchase ticket.${line.accountProvisional ? ' Account KYC comes first.' : ''}`}
                 </div>
               </div>

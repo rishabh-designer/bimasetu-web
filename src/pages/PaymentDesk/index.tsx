@@ -1,6 +1,7 @@
-import { Alert, App, Form, Input, Modal, Skeleton, Upload } from 'antd';
+import { Alert, App, Form, Input, Modal, Skeleton, Tooltip, Upload } from 'antd';
+import { findInsurerLogo } from '../../utils/insurerLogo';
 import { InboxOutlined } from '@ant-design/icons';
-import { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/Button';
 import { Chip } from '../../components/Chips';
@@ -117,107 +118,120 @@ function DeskTable({
         }
       />
     );
+  const COLS = 'grid-cols-[minmax(100px,1fr)_minmax(150px,2fr)_minmax(150px,2fr)_minmax(90px,1fr)_minmax(110px,1fr)_minmax(120px,1fr)_minmax(150px,2fr)_minmax(150px,1.5fr)]';
+  const SQ = {'--r':'12px','--r-flat':'7px'} as React.CSSProperties;
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="text-left text-xs font-medium text-neutral-500">
-            <th className="px-3 py-2">Request</th>
-            <th className="px-3 py-2">Client</th>
-            <th className="px-3 py-2">Opportunities</th>
-            <th className="px-3 py-2">Insurer</th>
-            <th className="px-3 py-2">Mode · amount</th>
-            <th className="px-3 py-2">Owner</th>
-            <th className="px-3 py-2">{tab === 'TO_ACT' ? 'Raised' : tab === 'SENT' ? 'Sent' : 'Paid'}</th>
-            <th className="px-3 py-2">Status</th>
-            <th className="px-3 py-2" />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.id} className="border-0 border-t border-solid border-neutral-100 align-top">
-              <td className="px-3 py-2">
-                <div className="font-semibold">{r.code}</div>
-                {r.switchReason && <div className="text-xs text-neutral-500">Switched: {r.switchReason}</div>}
-              </td>
-              <td className="px-3 py-2">
-                <Link to={`/accounts/${r.accountId}`} className="text-primary-400">
+    <div className="-m-2 overflow-x-auto p-2">
+      <div role="table" className="flex min-w-[950px] flex-col gap-2">
+        <div role="row" style={SQ} className={`squircle grid gap-3 ${COLS} items-center bg-side-bar p-3 text-sm font-semibold leading-[21px] text-side-ink`}>
+          <span role="columnheader">Request</span>
+          <span role="columnheader">Client</span>
+          <span role="columnheader">Opportunities</span>
+          <span role="columnheader">Insurer</span>
+          <span role="columnheader">Mode - amount</span>
+          <span role="columnheader">Owner - {tab === 'TO_ACT' ? 'Raised' : tab === 'SENT' ? 'Sent' : 'Paid'}</span>
+          <span role="columnheader">Status</span>
+          <span role="columnheader">Actions</span>
+        </div>
+        {rows.map((r) => (
+          <div
+            role="row"
+            key={r.id}
+            style={SQ}
+            className={`squircle grid gap-3 ${COLS} items-start border-hairline border-solid border-transparent p-3 transition-[border-color,box-shadow] duration-150 hover:border-neutral-0 hover:bg-neutral-0 hover:shadow-glow`}
+          >
+            <div role="cell" className="min-w-0 text-sm">
+              <Tooltip title={r.switchReason ? `Switched: ${r.switchReason}` : undefined}>
+                <div className="inline-block cursor-default font-semibold text-side-ink">{r.code}</div>
+              </Tooltip>
+            </div>
+            <div role="cell" className="min-w-0 text-sm">
+              <Tooltip
+                title={
+                  <div>
+                    <div>{r.email}{r.phone ? ` · ${r.phone}` : ''}</div>
+                    <div className="mt-0.5 text-neutral-400">PAN and GST: on the account (KYC)</div>
+                  </div>
+                }
+              >
+                <Link to={`/accounts/${r.accountId}`} className="font-semibold text-side-cta">
                   {r.businessName}
                 </Link>
-                <div className="text-xs text-neutral-500">
-                  {r.email}
-                  {r.phone ? ` · ${r.phone}` : ''}
-                </div>
-                <div className="text-xs text-neutral-400">PAN and GST: on the account (KYC)</div>
-              </td>
-              <td className="px-3 py-2">
-                {r.lines.map((l) => (
-                  <div key={l.id}>
-                    <Link to={`/opportunities/${l.id}`} className="text-primary-400">
+              </Tooltip>
+            </div>
+            <div role="cell" className="min-w-0 text-sm">
+              {r.lines.map((l) => (
+                <div key={l.id} className="mb-1 last:mb-0">
+                  <Tooltip title={l.product || undefined}>
+                    <Link to={`/opportunities/${l.id}`} className="font-semibold text-side-cta">
                       {l.code}
-                    </Link>{' '}
-                    <span className="text-xs text-neutral-500">{l.product}</span>
-                  </div>
-                ))}
-              </td>
-              <td className="px-3 py-2">
-                {r.insurer || '-'}
-                {r.branch && <div className="text-xs text-neutral-500">{r.branch}</div>}
-              </td>
-              <td className="px-3 py-2">
-                {r.modeLabel}
-                <div className="text-xs text-neutral-500">{inr(r.amount)}</div>
-              </td>
-              <td className="px-3 py-2">{r.ownerName}</td>
-              <td className="px-3 py-2">{fmtDate(tab === 'TO_ACT' ? r.raisedAt : tab === 'SENT' ? r.sentAt : r.paidAt || r.raisedAt)}</td>
-              <td className="px-3 py-2">
-                {statusChip(r)}
-                {r.query && (
-                  <div className="mt-1 max-w-[220px] text-xs text-neutral-600">
-                    Q: {r.query.question}
-                    {r.lines[0] && (
-                      <QueryFileList lineId={r.lines[0].id} query={`PAY-${r.id}`} side="question" files={r.query.questionFiles} />
-                    )}
+                    </Link>
+                  </Tooltip>
+                </div>
+              ))}
+            </div>
+            <div role="cell" className="min-w-0 text-sm">
+              <Tooltip title={r.branch || undefined}>
+                {(() => {
+                  const logo = findInsurerLogo(r.insurer);
+                  return logo ? (
+                    <img src={logo} alt={r.insurer ?? ''} title={r.insurer ?? undefined} className="h-6 w-auto cursor-default" />
+                  ) : (
+                    <span className="cursor-default">{r.insurer || '-'}</span>
+                  );
+                })()}
+              </Tooltip>
+            </div>
+            <div role="cell" className="min-w-0 text-sm">
+              {r.modeLabel}
+              <div className="text-xs text-side-muted">{inr(r.amount)}</div>
+            </div>
+            <div role="cell" className="min-w-0 text-sm">
+              <div>{r.ownerName}</div>
+              <div className="text-xs text-side-muted">{fmtDate(tab === 'TO_ACT' ? r.raisedAt : tab === 'SENT' ? r.sentAt : r.paidAt || r.raisedAt)}</div>
+            </div>
+            <div role="cell" className="min-w-0">
+              <Tooltip
+                title={r.query ? (
+                  <div className="text-xs">
+                    <div>Q: {r.query.question}</div>
                     {r.query.repliedAt && (
-                      <div className="mt-1 text-neutral-900">
-                        A: {r.query.reply || <span className="text-neutral-500">Files attached</span>}
-                        {r.lines[0] && (
-                          <QueryFileList lineId={r.lines[0].id} query={`PAY-${r.id}`} side="reply" files={r.query.replyFiles} />
-                        )}
-                      </div>
+                      <div className="mt-1">A: {r.query.reply || 'Files attached'}</div>
                     )}
                   </div>
-                )}
-                {r.status === 'DETAILS_SENT' && !r.emailed && (
-                  <div className="mt-1 text-xs text-warning-600">Not emailed: share the details with the client</div>
-                )}
-              </td>
-              <td className="whitespace-nowrap px-3 py-2">
-                {r.status === 'WITH_OPS' && (
-                  <div className="flex flex-col gap-1">
-                    <Button size="sm" onClick={() => onSend(r)}>
-                      Send payment details
-                    </Button>
-                    <Button size="sm" variant="secondary-neutral" onClick={() => onAsk(r)}>
-                      Ask the owner
-                    </Button>
-                  </div>
-                )}
-                {r.details?.hasFile && (
-                  <Button size="sm" variant="secondary-neutral" onClick={() => open(r, 'proforma')}>
-                    Proforma
+                ) : undefined}
+              >
+                {statusChip(r)}
+              </Tooltip>
+              {r.status === 'DETAILS_SENT' && !r.emailed && (
+                <div className="mt-1 text-xs text-warning-600">Not emailed: share the details with the client</div>
+              )}
+            </div>
+            <div role="cell" className="min-w-0 flex flex-col gap-1">
+              {r.status === 'WITH_OPS' && (
+                <>
+                  <Button size="sm" onClick={() => onSend(r)}>
+                    Send payment details
                   </Button>
-                )}
-                {r.proof && (
-                  <Button size="sm" variant="secondary-neutral" onClick={() => open(r, 'proof')}>
-                    Proof
+                  <Button size="sm" variant="secondary-neutral" onClick={() => onAsk(r)}>
+                    Ask the owner
                   </Button>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                </>
+              )}
+              {r.details?.hasFile && (
+                <Button size="sm" variant="secondary-neutral" onClick={() => open(r, 'proforma')}>
+                  Proforma
+                </Button>
+              )}
+              {r.proof && (
+                <Button size="sm" variant="secondary-neutral" onClick={() => open(r, 'proof')}>
+                  Proof
+                </Button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

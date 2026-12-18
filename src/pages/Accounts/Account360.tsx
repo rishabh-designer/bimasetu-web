@@ -9,6 +9,7 @@ import {
   Skeleton,
   Tabs,
 } from 'antd';
+import { AlertTriangle } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { usePageCrumb } from '../../context/PageCrumbContext';
@@ -111,6 +112,7 @@ export default function Account360Page() {
             />
             <NewOpportunityButton
               onCreated={op.reload}
+              size="md"
               onAccount={{
                 id: account.id,
                 legalName: account.legalName,
@@ -122,13 +124,15 @@ export default function Account360Page() {
         }
       />
       {account.isProvisional && (
-        <Alert
-          className="mb-6"
-          type="warning"
-          showIcon
-          message="Identified but not yet verified"
-          description={`${account.customerTypeLabel || 'Customer type not set'} - the ${account.customerType === 'SOLE_NOGST' ? 'PAN card and Aadhaar are' : 'PAN card and GST certificate are'} needed before payment details can be obtained. Upload them from Get verified.`}
-        />
+        <div className="mb-6 flex gap-2 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3">
+          <AlertTriangle size={16} className="mt-0.5 shrink-0 text-warning-700" aria-hidden />
+          <div>
+            <div className="text-sm font-semibold text-warning-700">Identified but not yet verified</div>
+            <div className="mt-0.5 text-xs text-neutral-700">
+              {`${account.customerTypeLabel || 'Customer type not set'} - the ${account.customerType === 'SOLE_NOGST' ? 'PAN card and Aadhaar are' : 'PAN card and GST certificate are'} needed before payment details can be obtained. Upload them from Get verified.`}
+            </div>
+          </div>
+        </div>
       )}
       {!!op.data.samePan?.length && (
         <SamePanNotice
@@ -141,7 +145,7 @@ export default function Account360Page() {
         />
       )}
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <Card className="mb-0">
+        <div>
           <Tabs
             items={[
               {
@@ -261,7 +265,7 @@ export default function Account360Page() {
               },
             ]}
           />
-        </Card>
+        </div>
         <Card className="mb-0 h-fit">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="m-0 text-md-sb text-neutral-900">Contacts</h2>

@@ -98,8 +98,15 @@ const NAV: NavItem[] = [
     label: 'Home',
     path: '/home',
     icon: HeartHandshake,
-    // QA 24: an ABM's post-sales home (modes apply to ABMs only)
-    roles: ['EXEC', 'RM', 'CS', 'MGR', 'RM_HEAD', 'ABM', 'ABM_MGR'],
+    // QA 24: modes filter applies to ABMs only; non-ABM roles always land on /home
+    roles: ['EXEC', 'RM', 'CS', 'MGR', 'RM_HEAD'],
+  },
+  {
+    key: 'home-abm-post',
+    label: 'Home',
+    path: '/home',
+    icon: HeartHandshake,
+    roles: ['ABM', 'ABM_MGR'],
     modes: ['POST'],
   },
   // v75: one opportunity is one product — the list of opportunities replaces Pipeline

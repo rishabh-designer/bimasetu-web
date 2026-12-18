@@ -1,6 +1,7 @@
 import { Select, Table } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Avatar } from '../../components/Avatar';
 import { Chip, ProvisionalChip } from '../../components/Chips';
 import EmptyState from '../../components/EmptyState';
 import {
@@ -225,13 +226,16 @@ export default function AccountsPage() {
               {
                 title: 'RM · owner',
                 render: (_, a) => (
-                  <div>
-                    <div>{a.ownerName}</div>
-                    {a.ownerRoleName && (
-                      <div className="text-xs text-neutral-500">
-                        {a.ownerRoleName}
-                      </div>
-                    )}
+                  <div className="flex items-center gap-2">
+                    <Avatar name={a.ownerName} size="md" />
+                    <div>
+                      <div>{a.ownerName}</div>
+                      {a.ownerRoleName && (
+                        <div className="text-xs text-neutral-500">
+                          {a.ownerRoleName}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 ),
               },

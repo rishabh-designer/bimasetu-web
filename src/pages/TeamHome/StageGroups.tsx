@@ -5,7 +5,7 @@ import EmptyState from '../../components/EmptyState';
 const TINT: Record<string, string> = {
   US: '#F4F1FF',
   CLIENT: '#FFF9E6',
-  INSURER: '#EDFAF5',
+  INSURER: '#FFF4EE',
   NONE: '#F4F5F6',
 };
 
@@ -39,29 +39,25 @@ export default function StageGroups({ groups, empty }: StageGroupsProps) {
           // tiles, as Home's numbers are: an overview that leads to the lists, not a list
           <div className="grid gap-3 md:grid-cols-3">
             {groups.map((g) => (
-              <div
+              <button
                 key={g.key}
-                className="rounded-lg border-[0.5px] border-solid border-side-focus p-4"
+                type="button"
+                onClick={() => navigate(`/opportunities?waitingOn=${g.key}`)}
+                className="focus-ring flex min-w-0 cursor-pointer flex-col items-start gap-2 overflow-hidden rounded-2xl border-[0.5px] border-solid border-side-focus bg-neutral-0 p-4 text-left transition-[border-color,box-shadow] duration-150 hover:border-neutral-0 hover:shadow-glow-lg focus-visible:outline-none"
                 style={{ backgroundImage: `linear-gradient(163deg, #FFFFFF 0%, ${TINT[g.key] ?? '#F4F1FF'} 100%)` }}
               >
-                <div className="mb-2 flex flex-col gap-1">
-                  <WaitingChip waitingOn={g.key as any} />
-                  <span className="text-sm font-semibold text-side-ink">
-                    {g.total}
-                  </span>
+                <WaitingChip waitingOn={g.key as any} />
+                <span className="text-[28px] font-medium leading-none text-side-ink">
+                  {g.total}
+                </span>
+                <div className="flex flex-col gap-0.5">
+                  {g.rows.map((r) => (
+                    <span key={r.stage} className="text-[10px] font-medium leading-none text-side-faint">
+                      {r.stageName}: {r.count}
+                    </span>
+                  ))}
                 </div>
-                {g.rows.map((r) => (
-                  <button
-                    key={r.stage}
-                    type="button"
-                    onClick={() => navigate(`/opportunities?stage=${r.stage}`)}
-                    className="focus-ring flex w-full cursor-pointer justify-between border-none bg-transparent py-1 text-left text-sm font-medium text-side-muted hover:text-side-cta"
-                  >
-                    <span>{r.stageName}</span>
-                    <span className="text-side-ink">{r.count}</span>
-                  </button>
-                ))}
-              </div>
+              </button>
             ))}
           </div>
         )}
