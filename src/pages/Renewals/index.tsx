@@ -85,32 +85,21 @@ export default function RenewalsPage() {
 
               {pill === 'DUE' &&
                 (shown.some((b) => b.count) ? (
-                  shown.map((b) => (
-                    // each group: its name and what's at stake, a hairline, then its renewals
-                    <div key={b.key} className="flex flex-col gap-3 pt-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="m-0 text-sm font-semibold leading-5 text-side-ink">
-                          {b.label}
-                          <span className="ml-1.5 font-medium text-side-muted">
-                            {b.count}
-                          </span>
-                        </h2>
-                        <span className="text-xs font-medium leading-none text-side-muted">
-                          {[
-                            b.premium ? `${lakh(b.premium)} expiring` : null,
-                            b.subtitle,
-                          ]
-                            .filter(Boolean)
-                            .join(' - ')}
-                        </span>
+                  range === 'ALL' ? (
+                    <RenewalTable
+                      rows={shown.flatMap((b) => b.rows)}
+                      emptyTitle="No renewals due"
+                    />
+                  ) : (
+                    shown.map((b) => (
+                      <div key={b.key} className="flex flex-col pt-3">
+                        <RenewalTable
+                          rows={b.rows}
+                          emptyTitle={`No renewal ${b.label.toLowerCase()}`}
+                        />
                       </div>
-                      <div aria-hidden className="h-px bg-side-card" />
-                      <RenewalTable
-                        rows={b.rows}
-                        emptyTitle={`No renewal ${b.label.toLowerCase()}`}
-                      />
-                    </div>
-                  ))
+                    ))
+                  )
                 ) : (
                   <EmptyState
                     title="Nothing here yet"

@@ -203,6 +203,7 @@ export default function AccountPolicies({
         </div>
       ))}
       <Table<Row>
+        className="line-table-wrap"
         size="small"
         rowKey="key"
         loading={loading}

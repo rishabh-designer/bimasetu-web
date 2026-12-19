@@ -45,7 +45,7 @@ export function RenewalCell({ r }: { r: RenewalRow }) {
 
 export function AccountCell({ r }: { r: RenewalRow }) {
   return (
-    <span className="text-sm font-medium leading-[1.2] text-side-ink">
+    <span className="line-clamp-2 text-sm font-medium leading-[1.1] text-side-ink">
       {toTitleCase(r.accountName)}
     </span>
   );

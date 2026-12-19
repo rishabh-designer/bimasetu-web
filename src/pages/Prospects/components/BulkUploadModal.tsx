@@ -163,11 +163,11 @@ export default function BulkUploadModal({
           </div>
           {op.preview.ok.length > 0 && (
             <Table
+              className="line-table-wrap mb-4"
               size="small"
               rowKey="row"
               pagination={false}
               dataSource={op.preview.ok}
-              className="mb-4"
               columns={[
                 {
                   title: 'Will be added to Prospect',
@@ -191,6 +191,7 @@ export default function BulkUploadModal({
                 Error file · fix these rows and upload them again
               </div>
               <Table
+                className="line-table-wrap"
                 size="small"
                 rowKey="row"
                 pagination={false}

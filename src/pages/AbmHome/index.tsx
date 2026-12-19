@@ -117,6 +117,7 @@ export default function AbmHomePage() {
           hint="Where each ABM executive's prospects sit"
         >
           <Table
+            className="line-table-wrap"
             size="small"
             rowKey="userId"
             pagination={false}

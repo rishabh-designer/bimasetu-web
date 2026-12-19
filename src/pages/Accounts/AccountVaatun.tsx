@@ -88,6 +88,7 @@ export default function AccountVaatun({
       <section>
         <div className="mb-2 font-medium">Files (KYC and others)</div>
         <Table
+          className="line-table-wrap"
           size="small"
           rowKey="id"
           loading={!data}
@@ -131,6 +132,7 @@ export default function AccountVaatun({
       <section>
         <div className="mb-2 font-medium">Contacts in Vaatun</div>
         <Table
+          className="line-table-wrap"
           size="small"
           rowKey={(c, i) => `${c.name}-${c.phone}-${c.email}-${i}`}
           loading={!data}

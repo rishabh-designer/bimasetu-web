@@ -4,7 +4,7 @@ import styles from './FieldTextarea.module.css';
 
 export interface FieldTextareaProps {
   /** Injected by antd Form.Item */
-  value?: string;
+  value?: string | null;
   /** Injected by antd Form.Item */
   onChange?: (value: string) => void;
   /** Injected by antd Form.Item: '' | 'error' | 'warning' */
@@ -48,7 +48,8 @@ export function FieldTextarea({
   onBlur,
 }: FieldTextareaProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
-  const hasValue = value.length > 0;
+  const val = value ?? '';
+  const hasValue = val.length > 0;
   const fieldStatus = antStatusToField(antStatus, hasValue);
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function FieldTextarea({
     const maxH = maxRows * LINE_HEIGHT;
     el.style.height = Math.max(minH, Math.min(el.scrollHeight, maxH)) + 'px';
     el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
-  }, [value, minRows, maxRows]);
+  }, [val, minRows, maxRows]);
 
   return (
     <div
@@ -76,7 +77,7 @@ export function FieldTextarea({
         aria-invalid={fieldStatus === 'error' || undefined}
         data-empty={!hasValue || undefined}
         placeholder={placeholder}
-        value={value}
+        value={val}
         disabled={disabled}
         maxLength={maxLength}
         rows={minRows}

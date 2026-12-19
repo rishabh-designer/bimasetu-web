@@ -132,6 +132,7 @@ export default function RmAllocationTab() {
               {c.emptyCells > 0 && <Chip tone="red">{c.emptyCells} empty</Chip>}
             </div>
             <Table
+              className="line-table-wrap"
               rowKey="region"
               size="small"
               pagination={false}
@@ -179,6 +180,7 @@ export default function RmAllocationTab() {
               )}
             </div>
             <Table<RmOwner>
+              className="line-table-wrap"
               rowKey="userId"
               size="middle"
               pagination={false}
@@ -317,6 +319,7 @@ function Bands({
   return (
     <>
       <Table
+        className="line-table-wrap"
         rowKey="level"
         size="middle"
         pagination={false}
@@ -393,6 +396,7 @@ function Fallbacks({
   };
   return (
     <Table
+      className="line-table-wrap"
       rowKey="kind"
       size="middle"
       pagination={false}

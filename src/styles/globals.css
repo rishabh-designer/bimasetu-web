@@ -55,6 +55,65 @@ body {
   .renewal-confetti, .renewal-plus-one { animation: none; display: none; }
 }
 
+/* Topbar action buttons: rounder corners than the default sm radius (10→16px = pill on 32px height).
+   border-radius needs !important because ActionButton sets --r via inline style which wins over CSS vars. */
+.topbar-action .squircle {
+  border-radius: 16px !important;
+}
+
+/* LineTable reskinned to match RenewalTable: no outer stroke, grey squircle header, hover glow rows */
+.line-table-wrap .ant-table {
+  background: transparent;
+  border: none !important;
+  border-radius: 0;
+}
+.line-table-wrap .ant-table-container {
+  border: none !important;
+  border-radius: 0;
+}
+.line-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+/* grey squircle header row */
+.line-table-wrap .ant-table-thead > tr > th {
+  background: #F4F5F6 !important;
+  border-bottom: none !important;
+  color: #1C1D1F !important;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px !important;
+}
+.line-table-wrap .ant-table-thead > tr > th:first-child {
+  border-radius: var(--r-flat, 12px) 0 0 var(--r-flat, 12px) !important;
+  corner-shape: superellipse(2);
+}
+.line-table-wrap .ant-table-thead > tr > th:last-child {
+  border-radius: 0 var(--r-flat, 12px) var(--r-flat, 12px) 0 !important;
+  corner-shape: superellipse(2);
+}
+/* body rows: no dividers, hover = white bg + glow */
+.line-table-wrap .ant-table-tbody > tr > td {
+  border-bottom: none !important;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+.line-table-wrap .ant-table-tbody > tr {
+  transition: box-shadow 150ms;
+}
+.line-table-wrap .ant-table-tbody > tr:hover > td,
+.line-table-wrap .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: #FFFFFF !important;
+}
+.line-table-wrap .ant-table-tbody > tr:hover > td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+.line-table-wrap .ant-table-tbody > tr:hover > td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+.line-table-wrap .ant-table-tbody > tr:hover {
+  box-shadow: 0 0 6px #4100cf40;
+}
+
 /* Admin console stat cards: the icon shows only when the card is wide enough for it to sit
    clear of the label and number; narrower cards drop it and give the space back to the text. */
 .stat-card {

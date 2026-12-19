@@ -172,6 +172,7 @@ function QcrBlock({ line, q }: { line: LineWorkspace; q: LinePlacementQcr }) {
         />
       )}
       <Table
+        className="line-table-wrap"
         size="small"
         rowKey={(r) => `${r.insurerName}-${r.quoteId}-${r.premium}`}
         pagination={false}

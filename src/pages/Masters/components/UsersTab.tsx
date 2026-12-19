@@ -138,6 +138,7 @@ export default function UsersTab() {
         </div>
       </div>
       <Table<UserRow>
+        className="line-table-wrap"
         rowKey="id"
         size="middle"
         loading={api.loading}

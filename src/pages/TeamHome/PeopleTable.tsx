@@ -15,6 +15,7 @@ export default function PeopleTable({ people }: PeopleTableProps) {
   const navigate = useNavigate();
   return (
     <Table
+      className="line-table-wrap"
       size="middle"
       rowKey={(p) => p.user.id}
       pagination={false}

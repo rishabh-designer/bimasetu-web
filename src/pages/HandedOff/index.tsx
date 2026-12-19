@@ -24,6 +24,7 @@ export default function HandedOffPage() {
       {/* no split, so no tabs: the table in an open stack, no card, as on the other list pages */}
       <section className="flex flex-col gap-3 px-3 py-6">
         <Table<HandedOffItem>
+          className="line-table-wrap"
           rowKey="id"
           loading={op.loading}
           dataSource={op.data || []}

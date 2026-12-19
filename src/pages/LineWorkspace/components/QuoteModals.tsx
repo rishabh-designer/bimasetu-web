@@ -321,6 +321,7 @@ export function QcrModal({
         />
       )}
       <Table<Quote>
+        className="line-table-wrap"
         size="small"
         rowKey="id"
         pagination={false}

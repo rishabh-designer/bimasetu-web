@@ -90,6 +90,7 @@ export function ProspectTable({
   const openProspect = useOpenDetail('prospects');
   return (
     <Table<ProspectListItem>
+      className="line-table-wrap"
       rowKey="id"
       size="middle"
       loading={loading}

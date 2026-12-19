@@ -62,6 +62,7 @@ export default function WebsiteQuoteBlock({ data, failed }: { data: WebsiteQuote
         What the customer saw on BK's website · read from BK{data.quote.at ? ` · priced ${fmtDateTime(data.quote.at)}` : ''}
       </div>
       <Table<WebsiteQuoteItem>
+        className="line-table-wrap"
         size="small"
         rowKey="quoteItemUuid"
         pagination={false}

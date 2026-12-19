@@ -298,6 +298,7 @@ function ReferenceTab() {
   return (
     <div className="grid gap-6">
       <Table
+        className="line-table-wrap"
         size="small"
         rowKey="id"
         pagination={false}
@@ -326,6 +327,7 @@ function ReferenceTab() {
         ]}
       />
       <Table
+        className="line-table-wrap"
         size="small"
         rowKey="id"
         pagination={false}
@@ -350,6 +352,7 @@ function ReferenceTab() {
         <List title="Disqualification reasons" items={m.reasons.disqualify} />
       </div>
       <Table
+        className="line-table-wrap"
         size="small"
         rowKey="position"
         pagination={false}

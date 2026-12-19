@@ -111,6 +111,7 @@ export default function ProductsTab({
           />
         )}
         <Table<BimasetuProduct>
+          className="line-table-wrap"
           size="small"
           rowKey="id"
           pagination={false}
@@ -245,6 +246,7 @@ export default function ProductsTab({
           </div>
         </div>
         <Table<RfqProduct>
+          className="line-table-wrap"
           size="small"
           rowKey="id"
           pagination={false}

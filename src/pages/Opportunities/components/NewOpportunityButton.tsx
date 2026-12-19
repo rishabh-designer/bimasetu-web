@@ -1,5 +1,6 @@
 import { PlusOutlined } from '@ant-design/icons';
-import { Alert, Col, Form, Input, Modal, Row, Select } from 'antd';
+import { Alert, Col, Form, Modal, Row, Select, Tabs } from 'antd';
+import { useState, useEffect } from 'react';
 import Button from '../../../components/Button';
 import { ChoiceField } from '../../../components/ChoiceField';
 import { Chip, ProvisionalChip } from '../../../components/Chips';
@@ -10,7 +11,7 @@ import {
   normalizeMobile,
 } from '../../../utils/validation';
 import { toTitleCase } from '../../../utils/format';
-import { FieldTextarea } from '../../../components/FieldInput';
+import { FieldInput, FieldSelect, FieldTextarea } from '../../../components/FieldInput';
 
 // a detailed pair: each option says what it means (Netra's medical-cover question)
 const BUSINESS_TYPES = [
@@ -57,6 +58,9 @@ export default function NewOpportunityButton({
   size?: 'sm' | 'md';
 }) {
   const op = useNewOpportunity(onCreated, onAccount);
+  const [section, setSection] = useState<'required' | 'optional'>('required');
+  // Reset to Required tab whenever the modal closes
+  useEffect(() => { if (!op.visible) setSection('required'); }, [op.visible]);
   if (!op.canCreate) return null;
   return (
     <>
@@ -200,177 +204,205 @@ export default function NewOpportunityButton({
                 />
               )}
               {op.customerType && (
-                <>
-                  {/* COMPULSORY SECTION */}
-                  <div className="mb-6 border-t border-neutral-200 pt-6">
-                    <div className="mb-4 text-sm font-semibold text-neutral-700">
-                      Required
-                    </div>
-                    <Row gutter={16}>
-                      <Col span={24}>
-                        <Form.Item
-                          label="Company name (as per PAN)"
-                          name="legalName"
-                          rules={[
-                            {
-                              required: !op.match,
-                              message: 'Enter the registered name',
-                            },
-                          ]}
-                        >
-                          <Input
-                            disabled={!!op.match}
-                            placeholder="The registered name, not a brand name"
-                          />
-                        </Form.Item>
-                      </Col>
-                    </Row>
-                    {op.needsAddress && (
-                      <Row gutter={16}>
-                        <Col span={24}>
-                          <Form.Item
-                            label="Communication address"
-                            name="commAddress"
-                            rules={[
-                              {
-                                required: true,
-                                message: 'Where letters and documents go',
-                              },
-                            ]}
-                          >
-                            <FieldTextarea
-                              placeholder="Where letters and documents go"
-                              minRows={3}
-                              className="ant-input-underlined"
-                            />
-                          </Form.Item>
-                        </Col>
-                      </Row>
-                    )}
-                    <Row gutter={16}>
-                      <Col span={12}>
-                        <Form.Item
-                          label="POC name"
-                          name={['contact', 'name']}
-                          rules={[
-                            {
-                              required: true,
-                              message: 'Who are we speaking to?',
-                            },
-                          ]}
-                        >
-                          <Input />
-                        </Form.Item>
-                      </Col>
-                      <Col span={12}>
-                        <Form.Item
-                          label="POC mobile"
-                          name={['contact', 'mobile']}
-                          normalize={normalizeMobile}
-                          rules={[
-                            { required: true, message: 'Enter the number' },
-                            mobileRule,
-                          ]}
-                        >
-                          <Input {...mobileInputProps} />
-                        </Form.Item>
-                      </Col>
-                      <Col span={12}>
-                        <Form.Item
-                          label="POC email"
-                          name={['contact', 'email']}
-                          rules={[
-                            {
-                              required: true,
-                              type: 'email',
-                              message: 'That is not an email address',
-                            },
-                          ]}
-                        >
-                          <Input placeholder="name@company.in" />
-                        </Form.Item>
-                      </Col>
-                    </Row>
-                  </div>
-
-                  {/* OPTIONAL SECTION */}
-                  <div className="mb-6">
-                    <div className="mb-4 text-sm font-semibold text-neutral-700">
-                      Optional
-                    </div>
-                    {!op.byAadhaar && (
-                      <Row gutter={16}>
-                        <Col span={24}>
-                          <Form.Item
-                            label="GST number"
-                            name="gstin"
-                            extra={
-                              <>
-                                {op.lookupHint}
-                                {op.noGstin && !op.match && (
-                                  <div className="text-xs text-warning-700">
-                                    A provisional account is created. It becomes verified when the PAN card and GST certificate are uploaded at KYC.
-                                  </div>
-                                )}
-                              </>
-                            }
-                            validateStatus={op.lookupError ? 'error' : undefined}
-                            help={op.lookupError || undefined}
-                          >
-                            <Input
-                              placeholder="15 characters - leave empty if they have no GSTIN yet"
-                              maxLength={15}
-                              onBlur={op.lookup}
-                            />
-                          </Form.Item>
-                        </Col>
-                      </Row>
-                    )}
-                    {op.byAadhaar && (
-                      <Form.Item
-                        label="Aadhaar number"
-                        name="aadhaar"
-                        extra="Finds the account if it is already here, the way a GSTIN does. Only the last four digits are kept."
-                        validateStatus={op.lookupError ? 'error' : undefined}
-                        help={op.lookupError || undefined}
-                      >
-                        <Input
-                          placeholder="XXXX XXXX XXXX"
-                          maxLength={14}
-                          inputMode="numeric"
-                          onBlur={op.lookup}
-                        />
-                      </Form.Item>
-                    )}
-                    {op.needsAddress && !op.byAadhaar && (
-                      <Row gutter={16}>
-                        <Col span={24}>
-                          <Form.Item
-                            label="GST address"
-                            name="gstAddress"
-                            extra="Leave blank to read it from the GST certificate at KYC."
-                          >
-                            <FieldTextarea
-                              placeholder="As on the GST certificate"
-                              minRows={3}
-                              className="ant-input-underlined"
-                            />
-                          </Form.Item>
-                        </Col>
-                      </Row>
-                    )}
-                    <Row gutter={16}>
-                      <Col span={24}>
-                        <Form.Item
-                          label="POC designation"
-                          name={['contact', 'designation']}
-                        >
-                          <Input />
-                        </Form.Item>
-                      </Col>
-                    </Row>
-                  </div>
-                </>
+                <Tabs
+                  className="mb-2 mt-4"
+                  activeKey={section}
+                  onChange={(k) => setSection(k as 'required' | 'optional')}
+                  items={[
+                    {
+                      key: 'required',
+                      label: 'Required',
+                      children: (
+                        <>
+                          <Row gutter={16}>
+                            <Col span={24}>
+                              <Form.Item
+                                label="Company name (as per PAN)"
+                                name="legalName"
+                                rules={[
+                                  {
+                                    required: !op.match,
+                                    message: 'Enter the registered name',
+                                  },
+                                ]}
+                              >
+                                <FieldInput
+                                  disabled={!!op.match}
+                                  placeholder="The registered name, not a brand name"
+                                  info="Registered or trading name as it appears on the PAN card"
+                                />
+                              </Form.Item>
+                            </Col>
+                          </Row>
+                          {op.needsAddress && (
+                            <Row gutter={16}>
+                              <Col span={24}>
+                                <Form.Item
+                                  label="Communication address"
+                                  name="commAddress"
+                                  rules={[
+                                    {
+                                      required: true,
+                                      message: 'Where letters and documents go',
+                                    },
+                                  ]}
+                                >
+                                  <FieldTextarea
+                                    placeholder="Where letters and documents go"
+                                    minRows={3}
+                                    className="ant-input-underlined"
+                                  />
+                                </Form.Item>
+                              </Col>
+                            </Row>
+                          )}
+                          <Row gutter={16}>
+                            <Col span={12}>
+                              <Form.Item
+                                label="POC name"
+                                name={['contact', 'name']}
+                                rules={[
+                                  {
+                                    required: true,
+                                    message: 'Who are we speaking to?',
+                                  },
+                                ]}
+                              >
+                                <FieldInput
+                                  placeholder="Full name"
+                                  info="Full name of the person who handles insurance decisions"
+                                />
+                              </Form.Item>
+                            </Col>
+                            <Col span={12}>
+                              <Form.Item
+                                label="POC mobile"
+                                name={['contact', 'mobile']}
+                                normalize={normalizeMobile}
+                                rules={[
+                                  { required: true, message: 'Enter the number' },
+                                  mobileRule,
+                                ]}
+                              >
+                                <FieldInput
+                                  inputMode={mobileInputProps.inputMode as 'numeric'}
+                                  maxLength={mobileInputProps.maxLength}
+                                  placeholder="10-digit mobile"
+                                  prefix="+91"
+                                  info="10-digit Indian mobile number starting with 6, 7, 8 or 9"
+                                />
+                              </Form.Item>
+                            </Col>
+                            <Col span={12}>
+                              <Form.Item
+                                label="POC email"
+                                name={['contact', 'email']}
+                                rules={[
+                                  {
+                                    required: true,
+                                    type: 'email',
+                                    message: 'That is not an email address',
+                                  },
+                                ]}
+                              >
+                                <FieldInput
+                                  type="email"
+                                  inputMode="email"
+                                  placeholder="name@company.in"
+                                  info="Work email for proposals and follow-ups"
+                                />
+                              </Form.Item>
+                            </Col>
+                          </Row>
+                        </>
+                      ),
+                    },
+                    {
+                      key: 'optional',
+                      label: 'Optional',
+                      children: (
+                        <>
+                          {!op.byAadhaar && (
+                            <Row gutter={16}>
+                              <Col span={24}>
+                                <Form.Item
+                                  label="GST number"
+                                  name="gstin"
+                                  extra={
+                                    <>
+                                      {op.lookupHint}
+                                      {op.noGstin && !op.match && (
+                                        <div className="text-xs text-warning-700">
+                                          A provisional account is created. It becomes verified when the PAN card and GST certificate are uploaded at KYC.
+                                        </div>
+                                      )}
+                                    </>
+                                  }
+                                  validateStatus={op.lookupError ? 'error' : undefined}
+                                  help={op.lookupError || undefined}
+                                >
+                                  <FieldInput
+                                    placeholder="15 characters - leave empty if they have no GSTIN yet"
+                                    maxLength={15}
+                                    onBlur={op.lookup}
+                                    info="15-character GSTIN - leave empty if the customer has no GSTIN yet"
+                                  />
+                                </Form.Item>
+                              </Col>
+                            </Row>
+                          )}
+                          {op.byAadhaar && (
+                            <Form.Item
+                              label="Aadhaar number"
+                              name="aadhaar"
+                              extra="Finds the account if it is already here, the way a GSTIN does. Only the last four digits are kept."
+                              validateStatus={op.lookupError ? 'error' : undefined}
+                              help={op.lookupError || undefined}
+                            >
+                              <FieldInput
+                                placeholder="XXXX XXXX XXXX"
+                                maxLength={14}
+                                inputMode="numeric"
+                                onBlur={op.lookup}
+                                info="Finds the account if it already exists - only the last four digits are kept"
+                              />
+                            </Form.Item>
+                          )}
+                          {op.needsAddress && !op.byAadhaar && (
+                            <Row gutter={16}>
+                              <Col span={24}>
+                                <Form.Item
+                                  label="GST address"
+                                  name="gstAddress"
+                                  extra="Leave blank to read it from the GST certificate at KYC."
+                                >
+                                  <FieldTextarea
+                                    placeholder="As on the GST certificate"
+                                    minRows={3}
+                                    className="ant-input-underlined"
+                                  />
+                                </Form.Item>
+                              </Col>
+                            </Row>
+                          )}
+                          <Row gutter={16}>
+                            <Col span={24}>
+                              <Form.Item
+                                label="POC designation"
+                                name={['contact', 'designation']}
+                              >
+                                <FieldInput
+                                  placeholder="Director, CFO, HR head"
+                                  info="Their role at the company - helps prioritise outreach"
+                                />
+                              </Form.Item>
+                            </Col>
+                          </Row>
+                        </>
+                      ),
+                    },
+                  ]}
+                />
               )}
             </>
           )}
@@ -383,13 +415,10 @@ export default function NewOpportunityButton({
                   name="productId"
                   rules={[{ required: true, message: 'Pick a product' }]}
                 >
-                  <Select
-                    className="ant-input-underlined"
+                  <FieldSelect
                     showSearch
-                    autoClearSearchValue
-                    optionFilterProp="label"
                     options={op.productOptions}
-                    placeholder="Choose a product"
+                    placeholder="Choose a product type"
                   />
                 </Form.Item>
               </Col>
@@ -399,8 +428,7 @@ export default function NewOpportunityButton({
                   name="source"
                   rules={[{ required: true, message: 'Pick a source' }]}
                 >
-                  <Select
-                    className="ant-input-underlined"
+                  <FieldSelect
                     options={op.sourceOptions}
                     placeholder="Choose a source"
                   />
@@ -468,7 +496,7 @@ export default function NewOpportunityButton({
                               },
                             ]}
                           >
-                            <Input prefix="₹" placeholder="68000" />
+                            <FieldInput prefix="₹" placeholder="68000" inputMode="numeric" />
                           </Form.Item>
                         </Col>
                       </>
@@ -478,7 +506,7 @@ export default function NewOpportunityButton({
                         label="Sum insured / LOI - optional"
                         name="leadSi"
                       >
-                        <Input placeholder="e.g. 30 Cr or 50 lakh" />
+                        <FieldInput placeholder="e.g. 30 Cr or 50 lakh" />
                       </Form.Item>
                     </Col>
                     <Col span={12}>
@@ -486,7 +514,7 @@ export default function NewOpportunityButton({
                         label="Annual turnover - optional"
                         name="leadTurnover"
                       >
-                        <Input placeholder="e.g. 12 Cr" />
+                        <FieldInput placeholder="e.g. 12 Cr" />
                       </Form.Item>
                     </Col>
                   </Row>

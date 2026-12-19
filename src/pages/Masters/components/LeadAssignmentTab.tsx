@@ -83,6 +83,7 @@ export default function LeadAssignmentTab() {
         />
       )}
       <Table<LeadTeam>
+        className="line-table-wrap"
         rowKey="id"
         size="middle"
         pagination={false}
@@ -251,6 +252,7 @@ function ValueRules({ op }: { op: ReturnType<typeof useLeadMasters> }) {
         )}
       </div>
       <Table<LeadValueGroup>
+        className="line-table-wrap"
         rowKey={(g) => g.id || g.code}
         size="middle"
         pagination={false}

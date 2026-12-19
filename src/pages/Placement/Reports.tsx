@@ -202,6 +202,7 @@ export default function PlacementReportsPage() {
             <h3 className="mb-1 text-sm-sb text-neutral-900">Insurer Outcomes</h3>
             <div className="mb-3 text-xs text-neutral-500">Threads on the cases opened in the range.</div>
             <Table
+              className="line-table-wrap"
               size="small"
               rowKey="id"
               pagination={data.insurers.length > 20 ? { pageSize: 20 } : false}
@@ -246,6 +247,7 @@ export default function PlacementReportsPage() {
               <Card>
                 <h3 className="mb-3 text-sm-sb text-neutral-900">Workload by Executive</h3>
                 <Table
+                  className="line-table-wrap"
                   size="small"
                   rowKey={(p) => String(p.id)}
                   pagination={false}

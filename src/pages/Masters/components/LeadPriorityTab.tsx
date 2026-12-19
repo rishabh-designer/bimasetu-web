@@ -89,6 +89,7 @@ export default function LeadPriorityTab() {
         )}
       </div>
       <Table<LeadPriorityRule>
+        className="line-table-wrap"
         rowKey="id"
         size="middle"
         pagination={false}
@@ -221,6 +222,7 @@ function Stages({ op }: { op: ReturnType<typeof useLeadMasters> }) {
         )}
       </div>
       <Table
+        className="line-table-wrap"
         rowKey="key"
         size="small"
         pagination={false}

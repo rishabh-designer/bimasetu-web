@@ -62,6 +62,7 @@ export default function ThresholdsTab() {
       <div className="xl:col-span-3">
         <div className="mb-2 text-md-sb text-neutral-900">Defaults</div>
         <Table<Setting>
+          className="line-table-wrap"
           rowKey="settingKey"
           size="middle"
           pagination={false}

@@ -141,6 +141,7 @@ export default function TasksMasterTab() {
             </div>
             <div aria-hidden className="h-px bg-side-card" />
             <Table<TaskConfig>
+              className="line-table-wrap"
               rowKey="id"
               size="middle"
               pagination={false}
@@ -293,6 +294,7 @@ export default function TasksMasterTab() {
         ))
       ) : (
         <Table<OutcomeTask>
+          className="line-table-wrap"
           rowKey="outcome"
           size="middle"
           pagination={false}

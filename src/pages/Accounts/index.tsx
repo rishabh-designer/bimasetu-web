@@ -91,7 +91,6 @@ export default function AccountsPage() {
                   { label: 'Provisional', value: 'PROVISIONAL' },
                 ]}
               />
-              <FilterButton count={more} onClick={() => setDrawerOpen(true)} />
               <Select
                 className="w-44"
                 value={filter.sort}
@@ -103,6 +102,7 @@ export default function AccountsPage() {
                   { label: 'Name A–Z', value: 'name' },
                 ]}
               />
+              <FilterButton count={more} onClick={() => setDrawerOpen(true)} />
             </div>
           </div>
           <MoreFiltersDrawer
@@ -151,6 +151,7 @@ export default function AccountsPage() {
             </FilterField>
           </MoreFiltersDrawer>
           <Table<Account>
+            className="line-table-wrap"
             rowKey="id"
             loading={loading}
             dataSource={data?.items || []}

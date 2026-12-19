@@ -378,6 +378,7 @@ export default function QueueTable({
             </div>
           </div>
           <Table<PlacementCase>
+            className="line-table-wrap"
             size="middle"
             rowKey="id"
             loading={loading}

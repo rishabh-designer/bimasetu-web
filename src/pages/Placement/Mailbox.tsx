@@ -594,6 +594,7 @@ function InsurerContacts({
   }
   return (
     <Table
+      className="line-table-wrap"
       size="small"
       rowKey="id"
       pagination={false}
@@ -782,6 +783,7 @@ function DocumentVault({ rows, onError }: { c: PlacementCaseDetail; rows: VaultR
         />
       </div>
       <Table
+        className="line-table-wrap"
         size="small"
         rowKey="key"
         pagination={list.length > 15 ? { pageSize: 15 } : false}

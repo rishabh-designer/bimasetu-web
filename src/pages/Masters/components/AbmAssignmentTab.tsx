@@ -95,6 +95,7 @@ export default function AbmAssignmentTab() {
         )}
       </div>
       <Table<AbmPoolMember>
+        className="line-table-wrap"
         rowKey="userId"
         size="middle"
         pagination={false}

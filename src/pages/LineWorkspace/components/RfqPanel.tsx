@@ -155,6 +155,7 @@ export function RfqPanel({
         />
       ) : (
         <Table<RfqSummary>
+          className="line-table-wrap"
           size="small"
           rowKey="id"
           pagination={false}

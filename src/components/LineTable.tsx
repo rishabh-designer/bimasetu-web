@@ -54,7 +54,7 @@ export default function LineTable({
   const openOpportunity = useOpenDetail('opportunities');
   const all: Record<Col, ColumnsType<LineListItem>[number]> = {
     priority: {
-      title: '',
+      title: 'Status',
       key: 'p',
       width: 56,
       render: (_, l) => <PriorityBadge priority={l.webPriority} />,
@@ -138,6 +138,7 @@ export default function LineTable({
   };
   return (
     <Table<LineListItem>
+      className="line-table-wrap"
       size="middle"
       rowKey="id"
       loading={loading}

@@ -57,7 +57,7 @@ export default function RenewalNumbers({
       <Dropdown
         aria-label="Month"
         align="right"
-        className="min-w-[160px]"
+        className="min-w-[200px]"
         value={data.month}
         onChange={onMonth}
         options={data.months}
