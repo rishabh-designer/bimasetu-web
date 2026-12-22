@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
 import RenewalTable from '../../components/RenewalTable';
+import { SearchField } from '../../components/SearchField';
 import renewalService, {
   BucketKey,
   lakh,
   RenewalList,
+  RenewalRow,
 } from '../../services/renewals';
 import { ApiError } from '../../utils/getRestClient';
 import HomeTabs, { PillSwitch } from '../Home/HomeTabs';
@@ -24,6 +26,7 @@ export default function RenewalsPage() {
   const [error, setError] = useState<ApiError | null>(null);
   const [pill, setPill] = useState<Pill>('DUE');
   const [range, setRange] = useState<Range>('ALL');
+  const [q, setQ] = useState('');
 
   useEffect(() => {
     renewalService
@@ -35,6 +38,16 @@ export default function RenewalsPage() {
   const buckets = data?.buckets || [];
   const picked = buckets.find((b) => b.key === range);
   const shown = picked ? [picked] : buckets.filter((b) => b.count > 0);
+
+  const matchQ = (r: RenewalRow) => {
+    if (!q) return true;
+    const lq = q.toLowerCase();
+    return (
+      r.accountName.toLowerCase().includes(lq) ||
+      r.product.toLowerCase().includes(lq) ||
+      r.opportunityCode.toLowerCase().includes(lq)
+    );
+  };
 
   return (
     <>
@@ -65,9 +78,13 @@ export default function RenewalsPage() {
             ]}
           >
             <section className="flex flex-col gap-3 px-3 py-6">
-              {pill === 'DUE' && (
-                // the chips hug their content, on the right, as Home's do
-                <div className="self-end">
+              <div className="flex flex-wrap items-center gap-3">
+                <SearchField
+                  placeholder="Account or product"
+                  onSearch={setQ}
+                  className="flex-1"
+                />
+                {pill === 'DUE' && (
                   <PillSwitch<Range>
                     label="Expiring in"
                     value={range}
@@ -80,21 +97,21 @@ export default function RenewalsPage() {
                       })),
                     ]}
                   />
-                </div>
-              )}
+                )}
+              </div>
 
               {pill === 'DUE' &&
                 (shown.some((b) => b.count) ? (
                   range === 'ALL' ? (
                     <RenewalTable
-                      rows={shown.flatMap((b) => b.rows)}
+                      rows={shown.flatMap((b) => b.rows).filter(matchQ)}
                       emptyTitle="No renewals due"
                     />
                   ) : (
                     shown.map((b) => (
                       <div key={b.key} className="flex flex-col pt-3">
                         <RenewalTable
-                          rows={b.rows}
+                          rows={b.rows.filter(matchQ)}
                           emptyTitle={`No renewal ${b.label.toLowerCase()}`}
                         />
                       </div>
@@ -108,13 +125,13 @@ export default function RenewalsPage() {
                 ))}
               {pill === 'RENEWED' && (
                 <RenewalTable
-                  rows={data.renewed}
+                  rows={data.renewed.filter(matchQ)}
                   emptyTitle="No renewal has reached Payment Completed yet"
                 />
               )}
               {pill === 'NOT_RENEWED' && (
                 <RenewalTable
-                  rows={data.notRenewed}
+                  rows={data.notRenewed.filter(matchQ)}
                   emptyTitle="No renewal closed as Lost, No Appetite or Withdrawn"
                 />
               )}

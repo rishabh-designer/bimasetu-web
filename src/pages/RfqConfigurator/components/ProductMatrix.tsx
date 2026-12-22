@@ -1,5 +1,6 @@
-import { Input, Select } from 'antd';
+import { Select } from 'antd';
 import { useState } from 'react';
+import { SearchField } from '../../../components/SearchField';
 import { ConfigOverview } from '../../../services/rfq';
 
 /** Product matrix: questions × products; a tick saves immediately; per-product counts. Products are added on the Products tab. */
@@ -28,13 +29,12 @@ export default function ProductMatrix({
   return (
     <div>
       <div className="mb-2.5 flex flex-wrap gap-2">
-        <Input.Search
-          allowClear
+        <SearchField
+          live
           className="min-w-[220px] flex-1"
           placeholder="Search questions"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
           aria-label="Search matrix"
+          onSearch={setSearch}
         />
         <Select
           allowClear

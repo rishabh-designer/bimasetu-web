@@ -343,8 +343,8 @@ export default function QueueTable({
         })}
       >
         <section className="flex flex-col gap-3 px-3 py-6">
-          <SearchField placeholder="Case, client or opportunity" onSearch={onSearch} />
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <SearchField placeholder="Case, client or opportunity" onSearch={onSearch} className="flex-1" />
             {desk && !isClosed && (
               <Chip tone="violet">
                 Desk: {desk.label}
@@ -358,24 +358,22 @@ export default function QueueTable({
                 </button>
               </Chip>
             )}
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-              {isClosed ? (
-                <span className="text-sm font-medium text-neutral-500">Newest closed first</span>
-              ) : (
-                <Select<QueueSort>
-                  value={sort}
-                  onChange={onSort}
-                  popupMatchSelectWidth={false}
-                  className="w-56"
-                  aria-label="Sort tickets"
-                  options={[
-                    { value: 'oldest', label: 'Sort by: Oldest first' },
-                    { value: 'newest', label: 'Sort by: Newest first' },
-                    { value: 'sla', label: 'Sort by: SLA due soonest' },
-                  ]}
-                />
-              )}
-            </div>
+            {isClosed ? (
+              <span className="text-sm font-medium text-neutral-500">Newest closed first</span>
+            ) : (
+              <Select<QueueSort>
+                value={sort}
+                onChange={onSort}
+                popupMatchSelectWidth={false}
+                className="w-56"
+                aria-label="Sort tickets"
+                options={[
+                  { value: 'oldest', label: 'Sort by: Oldest first' },
+                  { value: 'newest', label: 'Sort by: Newest first' },
+                  { value: 'sla', label: 'Sort by: SLA due soonest' },
+                ]}
+              />
+            )}
           </div>
           <Table<PlacementCase>
             className="line-table-wrap"

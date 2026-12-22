@@ -44,6 +44,7 @@ export default function RfqConfiguratorPage() {
       />
       <Card>
         <Tabs
+          className="bk-tabs"
           activeKey={tab}
           onChange={(k) => {
             setParams({ tab: k });

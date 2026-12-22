@@ -323,8 +323,10 @@ body .ant-tabs .ant-tabs-nav-list {
   /* tabs sit on the rule, so the open tab's underline lands on it */
   align-items: flex-end;
 }
-body .bk-tabs .ant-tabs-nav-wrap {
-  justify-content: flex-end;
+/* right-aligned by a margin, not justify-content: flex-end pushes a row too long for the bar out to the
+   left, where its first tabs can't be reached */
+body .bk-tabs .ant-tabs-nav-list {
+  margin-left: auto;
 }
 /* the open tab draws its own underline (below); antd's sliding ink bar would be a second line */
 body .ant-tabs .ant-tabs-ink-bar {

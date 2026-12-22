@@ -209,26 +209,25 @@ export default function ProspectsPage() {
         }))}
       >
         <section className="flex flex-col gap-3 px-3 py-6">
-          <SearchField
-            placeholder="Company, code, contact or number"
-            onSearch={setQ}
-          />
-          {manager && (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-                <Select
-                  allowClear
-                  placeholder="Every ABM user"
-                  className="min-w-[200px]"
-                  value={ownerId}
-                  onChange={setOwnerId}
-                  options={masters.users
-                    .filter((u) => u.role === 'ABM')
-                    .map((u) => ({ value: u.id, label: u.name }))}
-                />
-              </div>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <SearchField
+              placeholder="Company, code, contact or number"
+              onSearch={setQ}
+              className="flex-1"
+            />
+            {manager && (
+              <Select
+                allowClear
+                placeholder="Every ABM user"
+                className="min-w-[200px]"
+                value={ownerId}
+                onChange={setOwnerId}
+                options={masters.users
+                  .filter((u) => u.role === 'ABM')
+                  .map((u) => ({ value: u.id, label: u.name }))}
+              />
+            )}
+          </div>
           <ProspectTable
             items={shown}
             loading={list.loading}

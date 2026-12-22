@@ -35,7 +35,7 @@ export default function PathLine({
 }: PathLineProps) {
   return (
     <nav aria-label={label} className={className}>
-      <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0 text-xs font-medium">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0 text-xs font-medium uppercase">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (

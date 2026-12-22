@@ -147,6 +147,7 @@ export default function Account360Page() {
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div>
           <Tabs
+            className="bk-tabs"
             items={[
               {
                 key: 'profile',

@@ -3,7 +3,8 @@ import {
   ReloadOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons';
-import { Alert, App, Empty, Input, Segmented, Skeleton, Tooltip } from 'antd';
+import { Alert, App, Empty, Segmented, Skeleton, Tooltip } from 'antd';
+import { SearchField } from '../../../components/SearchField';
 import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -316,11 +317,11 @@ export default function MailTab({
             label: `${l.label}(${l.key === 'ALL' ? trail.items.length : trail.counts[l.key] || 0})`,
           }))}
         />
-        <Input.Search
-          allowClear
+        <SearchField
+          live
           placeholder="Search sender, subject, body or attachment"
           className="w-full sm:ml-auto sm:max-w-xs"
-          onChange={(e) => setQ(e.target.value)}
+          onSearch={setQ}
         />
         <Tooltip title="Refresh">
           <Button

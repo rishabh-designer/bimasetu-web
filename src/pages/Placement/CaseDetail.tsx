@@ -308,7 +308,7 @@ export default function PlacementCasePage() {
 
   return (
     <>
-      <div className="mb-2 text-sm text-neutral-500">
+      <div className="mb-2 text-sm uppercase text-neutral-500">
         <Link to="/placement" className="text-neutral-500 hover:text-primary-400">
           Placement
         </Link>
@@ -383,6 +383,7 @@ export default function PlacementCasePage() {
         </div>
         <div className="min-w-0">
           <Tabs
+            className="bk-tabs"
             activeKey={tab}
             onChange={(k) => setTab(k as CaseTab)}
             destroyOnHidden

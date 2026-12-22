@@ -297,6 +297,10 @@ function inboxDetail(i: PlacementInboxItem): { meta: string | null; body: string
 }
 
 /** What waits on you now (new quotes, insurer questions, RM answers to pass on, revisions, QCRs to review), as boxes. */
+/** the card's body text, as on the Admin Console tiles: muted, turning brand-muted when the card lifts */
+const CARD_TEXT =
+  'text-[12px] font-medium leading-[1.2] text-side-muted transition-colors group-hover:text-side-brand-muted group-focus-visible:text-side-brand-muted';
+
 function Inbox() {
   const navigate = useNavigate();
   const [items, setItems] = useState<PlacementInboxItem[] | null>(null);
@@ -336,7 +340,7 @@ function Inbox() {
               tabIndex={0}
               onClick={() => navigate(`/placement/cases/${i.caseId}`)}
               onKeyDown={(e) => e.key === 'Enter' && navigate(`/placement/cases/${i.caseId}`)}
-              className="flex min-w-0 cursor-pointer flex-col rounded-xl border border-solid border-neutral-200 bg-neutral-0 p-4 hover:border-primary-200 hover:shadow-sm"
+              className="group flex min-w-0 cursor-pointer flex-col rounded-2xl border-[0.5px] border-solid border-side-card bg-neutral-0 p-4 transition-[border-color,box-shadow] duration-150 hover:border-neutral-0 hover:shadow-glow-lg focus-visible:border-neutral-0 focus-visible:shadow-glow-lg focus-visible:outline-none"
             >
               <div>
                 <Chip tone={INBOX_TONE[i.kind]} dot>
@@ -346,23 +350,23 @@ function Inbox() {
               <Link
                 to={`/placement/cases/${i.caseId}`}
                 onClick={(e) => e.stopPropagation()}
-                className="mt-3 text-base font-bold text-primary-400"
+                className="mt-3 text-sm font-semibold leading-none text-side-ink transition-colors group-hover:text-side-cta group-focus-visible:text-side-cta"
               >
                 {i.code}
               </Link>
-              <div className="truncate text-sm text-neutral-600" title={toTitleCase(i.accountName)}>
+              <div className={clsx('mt-2 truncate', CARD_TEXT)} title={toTitleCase(i.accountName)}>
                 {toTitleCase(i.accountName)}
               </div>
-              <div className="mt-3 min-w-0 flex-1 text-sm">
-                {d.meta && <div className="truncate text-neutral-700">{d.meta}</div>}
+              <div className={clsx('mt-3 min-w-0 flex-1', CARD_TEXT)}>
+                {d.meta && <div className="truncate">{d.meta}</div>}
                 <div
-                  className={clsx('line-clamp-2 break-words', d.file ? 'mt-1 text-blue-600' : 'text-neutral-700')}
+                  className={clsx('line-clamp-2 break-words', d.file && 'mt-1 text-blue-600')}
                   title={d.body}
                 >
                   {d.body}
                 </div>
               </div>
-              <div className="mt-3 text-xs text-neutral-500">{fromNow(i.at)}</div>
+              <div className={clsx('mt-3', CARD_TEXT)}>{fromNow(i.at)}</div>
             </div>
           );
         })}

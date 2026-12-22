@@ -483,19 +483,11 @@ export default function Sidebar() {
 
         {/* the signed-in person */}
         {collapsed ? (
-          <Tooltip
-            title={`${user.name} · ${user.title || user.roleName}`}
-            placement="right"
-          >
-            <button
-              type="button"
-              onClick={() => setCollapsed(false)}
-              aria-label={`${user.name}, open the menu`}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-none bg-neutral-0 p-0"
-            >
-              <Avatar name={user.name} />
-            </button>
-          </Tooltip>
+          <CollapsedSignOut
+            name={user.name}
+            title={user.title || user.roleName}
+            onClick={logout}
+          />
         ) : (
           <div className="flex w-full flex-col rounded-lg bg-neutral-0 p-2">
             <div className="flex w-full items-center gap-3">
@@ -617,6 +609,41 @@ function SignOutButton({ onClick }: { onClick: () => void }) {
         className="focus-ring -m-1 flex shrink-0 cursor-pointer items-center rounded-md border-none bg-transparent p-1 text-side-signout-ink"
       >
         <LogOutIcon ref={anim} size={14} className="flex items-center" />
+      </button>
+    </Tooltip>
+  );
+}
+
+/**
+ * The folded rail's sign out: the avatar shows; hovering or tabbing to it fades it out and the log-out
+ * icon in, in the same spot (as NetraBot gives way to the expand icon).
+ */
+function CollapsedSignOut({
+  name,
+  title,
+  onClick,
+}: {
+  name: string;
+  title: string;
+  onClick: () => void;
+}) {
+  const anim = useRef<LogOutIconHandle>(null);
+  return (
+    <Tooltip title={`Sign out · ${name}, ${title}`} placement="right">
+      <button
+        type="button"
+        aria-label={`Sign out ${name}`}
+        onClick={onClick}
+        onMouseEnter={() => anim.current?.startAnimation()}
+        onMouseLeave={() => anim.current?.stopAnimation()}
+        className="group/user focus-ring relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-none bg-neutral-0 p-0"
+      >
+        <span className="transition-opacity duration-150 group-hover/user:opacity-0 group-focus-visible/user:opacity-0">
+          <Avatar name={name} />
+        </span>
+        <span className="absolute inset-0 grid place-items-center text-side-signout-ink opacity-0 transition-opacity duration-150 group-hover/user:opacity-100 group-focus-visible/user:opacity-100">
+          <LogOutIcon ref={anim} size={16} className="flex items-center" />
+        </span>
       </button>
     </Tooltip>
   );

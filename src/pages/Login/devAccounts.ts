@@ -23,9 +23,9 @@ const RIA_PASSWORD: string | undefined = import.meta.env.DEV
 export const DEV_ACCOUNTS: DevAccount[] = import.meta.env.DEV
   ? [
       {
-        name: 'Aditya Verma',
+        name: 'Aditya Parsai',
         role: 'Administrator',
-        email: 'aditya@bimakavach.test',
+        email: 'aditya.parsai@bimakavach.com',
       },
       {
         name: 'Ria Kadam',

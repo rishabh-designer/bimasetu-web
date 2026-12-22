@@ -74,36 +74,35 @@ export default function AccountsPage() {
         tabs={LIVE_PILLS.map((p) => ({ key: p.value, label: p.label }))}
       >
         <section className="flex flex-col gap-3 px-3 py-6">
-          <SearchField
-            placeholder="Search name, trade name, GSTIN, PAN"
-            onSearch={(q) => set({ q: q || undefined })}
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-              <Select
-                allowClear
-                placeholder="Any identity"
-                className="w-40"
-                value={filter.identity}
-                onChange={(identity) => set({ identity })}
-                options={[
-                  { label: 'Verified', value: 'VERIFIED' },
-                  { label: 'Provisional', value: 'PROVISIONAL' },
-                ]}
-              />
-              <Select
-                className="w-44"
-                value={filter.sort}
-                onChange={(sort) => set({ sort })}
-                aria-label="Sort"
-                options={[
-                  { label: 'Recently updated', value: 'updated' },
-                  { label: 'Newest first', value: 'created' },
-                  { label: 'Name A–Z', value: 'name' },
-                ]}
-              />
-              <FilterButton count={more} onClick={() => setDrawerOpen(true)} />
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <SearchField
+              placeholder="Search name, trade name, GSTIN, PAN"
+              onSearch={(q) => set({ q: q || undefined })}
+              className="flex-1"
+            />
+            <Select
+              allowClear
+              placeholder="Any identity"
+              className="w-40"
+              value={filter.identity}
+              onChange={(identity) => set({ identity })}
+              options={[
+                { label: 'Verified', value: 'VERIFIED' },
+                { label: 'Provisional', value: 'PROVISIONAL' },
+              ]}
+            />
+            <Select
+              className="w-44"
+              value={filter.sort}
+              onChange={(sort) => set({ sort })}
+              aria-label="Sort"
+              options={[
+                { label: 'Recently updated', value: 'updated' },
+                { label: 'Newest first', value: 'created' },
+                { label: 'Name A–Z', value: 'name' },
+              ]}
+            />
+            <FilterButton count={more} onClick={() => setDrawerOpen(true)} />
           </div>
           <MoreFiltersDrawer
             open={drawerOpen}

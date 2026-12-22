@@ -66,8 +66,8 @@ export default function VaatunDeskTable({ rows, onChanged }: { rows: VaatunDeskI
 
   if (!rows.length) return <EmptyState title="Nothing for Vaatun" />;
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
+    <div className="-m-2 overflow-x-auto p-2">
+      <table className="lift-table w-full text-sm">
         <thead>
           <tr className="text-left text-xs font-medium text-neutral-500">
             <th className="px-3 py-2">Opportunity</th>
@@ -82,7 +82,7 @@ export default function VaatunDeskTable({ rows, onChanged }: { rows: VaatunDeskI
           {rows.map((r) => {
             const st = STATUS[r.status] || { tone: 'neutral', text: r.status };
             return (
-              <tr key={r.syncId} className="border-0 border-t border-solid border-neutral-100 align-top">
+              <tr key={r.syncId} className="align-top">
                 <td className="cursor-pointer px-3 py-2" onClick={() => navigate(`/opportunities/${r.id}`)}>
                   <div className="font-semibold text-primary-400">{r.code}</div>
                   <div className="text-xs text-neutral-500">

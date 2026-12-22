@@ -61,19 +61,30 @@ body {
   border-radius: 16px !important;
 }
 
-/* LineTable reskinned to match RenewalTable: no outer stroke, grey squircle header, hover glow rows */
-.line-table-wrap .ant-table {
+/* Every list table takes RenewalTable's look: no outer stroke or dividers, a grey squircle header, and
+   rounded rows 8px apart that lift on hover (white, the violet glow). .line-table-wrap is for antd's
+   Table, .lift-table for a plain <table>. */
+/* the scroll box clips anything outside it, so it reaches 8px past the table on every side (and pulls back
+   by the same margin) to leave room for a lifted row's glow */
+.line-table-wrap.ant-table-wrapper .ant-table.ant-table {
   background: transparent;
   border: none !important;
-  border-radius: 0;
+  border-radius: 0 !important;
+  margin: -8px;
+  padding: 0 8px;
+}
+.line-table-wrap .ant-table-scroll-horizontal .ant-table-content {
+  margin: 0 -8px;
+  padding: 0 8px;
 }
 .line-table-wrap .ant-table-container {
   border: none !important;
   border-radius: 0;
 }
-.line-table-wrap table {
+.line-table-wrap.ant-table-wrapper table,
+.lift-table {
   border-collapse: separate;
-  border-spacing: 0 4px;
+  border-spacing: 0 8px;
 }
 /* grey squircle header row */
 .line-table-wrap .ant-table-thead > tr > th {
@@ -85,33 +96,35 @@ body {
   padding: 12px !important;
 }
 .line-table-wrap .ant-table-thead > tr > th:first-child {
-  border-radius: var(--r-flat, 12px) 0 0 var(--r-flat, 12px) !important;
-  corner-shape: superellipse(2);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg) !important;
 }
 .line-table-wrap .ant-table-thead > tr > th:last-child {
-  border-radius: 0 var(--r-flat, 12px) var(--r-flat, 12px) 0 !important;
-  corner-shape: superellipse(2);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0 !important;
 }
-/* body rows: no dividers, hover = white bg + glow */
-.line-table-wrap .ant-table-tbody > tr > td {
+.line-table-wrap.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell {
   border-bottom: none !important;
+}
+/* the radius is on the row too, so the glow follows the rounded corners */
+.line-table-wrap .ant-table-tbody > tr.ant-table-row,
+.lift-table > tbody > tr {
+  border-radius: var(--radius-lg);
   transition: background-color 150ms, box-shadow 150ms;
 }
-.line-table-wrap .ant-table-tbody > tr {
-  transition: box-shadow 150ms;
+.line-table-wrap .ant-table-tbody > tr.ant-table-row > td:first-child,
+.lift-table > tbody > tr > td:first-child {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
 }
-.line-table-wrap .ant-table-tbody > tr:hover > td,
+.line-table-wrap .ant-table-tbody > tr.ant-table-row > td:last-child,
+.lift-table > tbody > tr > td:last-child {
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+.line-table-wrap .ant-table-tbody > tr.ant-table-row:hover,
+.lift-table > tbody > tr:hover {
+  background: #FFFFFF;
+  box-shadow: theme('boxShadow.glow');
+}
 .line-table-wrap .ant-table-tbody > tr.ant-table-row:hover > td {
   background: #FFFFFF !important;
-}
-.line-table-wrap .ant-table-tbody > tr:hover > td:first-child {
-  border-radius: 12px 0 0 12px;
-}
-.line-table-wrap .ant-table-tbody > tr:hover > td:last-child {
-  border-radius: 0 12px 12px 0;
-}
-.line-table-wrap .ant-table-tbody > tr:hover {
-  box-shadow: 0 0 6px #4100cf40;
 }
 
 /* Admin console stat cards: the icon shows only when the card is wide enough for it to sit

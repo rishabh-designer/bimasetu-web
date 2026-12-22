@@ -132,7 +132,7 @@ function MonthListModal({
         // the month's two lists as tabs (the app-wide tab bar), renewals first
         <Tabs
           // the tab bar stays put while the list scrolls under it
-          className="[&>.ant-tabs-nav]:sticky [&>.ant-tabs-nav]:top-0 [&>.ant-tabs-nav]:z-10 [&>.ant-tabs-nav]:bg-neutral-0"
+          className="bk-tabs [&>.ant-tabs-nav]:sticky [&>.ant-tabs-nav]:top-0 [&>.ant-tabs-nav]:z-10 [&>.ant-tabs-nav]:bg-neutral-0"
           items={[
             {
               key: 'renewals',
@@ -151,7 +151,7 @@ function MonthListModal({
               children: (
                 <>
                   {data.crossSells.length ? (
-                    <table className="w-full border-collapse text-sm">
+                    <table className="lift-table w-full text-sm">
                       <thead>
                         <tr className="text-left text-xs font-medium text-neutral-500">
                           <th className="px-3 py-2">Opportunity</th>
@@ -163,10 +163,7 @@ function MonthListModal({
                       </thead>
                       <tbody>
                         {data.crossSells.map((c) => (
-                          <tr
-                            key={c.id}
-                            className="border-0 border-t border-solid border-neutral-100"
-                          >
+                          <tr key={c.id}>
                             <td className="px-3 py-2">
                               <Link
                                 to={`/opportunities/${c.id}`}

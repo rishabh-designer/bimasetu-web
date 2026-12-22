@@ -144,7 +144,7 @@ function LayoutBody({
             <div className="flex h-12 w-full items-center justify-between gap-3 rounded-xl bg-side-bar px-3">
               <nav
                 aria-label="Breadcrumb"
-                className="flex min-w-0 items-center gap-2 text-xs font-semibold tracking-[0.12px] text-side-ink"
+                className="flex min-w-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.12px] text-side-ink"
               >
                 {crumbs.map((c, i) => (
                   <Fragment key={c.label}>

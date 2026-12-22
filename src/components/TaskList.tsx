@@ -39,9 +39,12 @@ export default function TaskList({
   const shown = sorted.slice((page - 1) * pageSize, page * pageSize);
   return (
     <>
-      <ul className="m-0 list-none divide-y divide-neutral-100 p-0">
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {shown.map((t) => (
-          <li key={t.id} className="flex flex-wrap items-center gap-3 py-3">
+          <li
+            key={t.id}
+            className="flex flex-wrap items-center gap-3 rounded-lg border-hairline border-solid border-transparent p-3 transition-[background-color,border-color,box-shadow] duration-150 hover:border-neutral-0 hover:bg-neutral-0 hover:shadow-glow motion-reduce:transition-none"
+          >
             <TaskStateChip state={t.state} />
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium text-neutral-900">

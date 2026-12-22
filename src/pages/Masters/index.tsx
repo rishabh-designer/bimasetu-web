@@ -114,7 +114,7 @@ export default function MastersPage() {
         onChange={(k) => setParams({ tab: k })}
         // tabs sit on the right, as everywhere in Setu; antd's own bar is kept because it folds a long row of
         // tabs into a "more" menu
-        className="[&>.ant-tabs-nav]:!mb-0 [&_.ant-tabs-nav-wrap]:justify-end"
+        className="bk-tabs [&>.ant-tabs-nav]:!mb-0"
         items={items.map((i) => ({
           ...i,
           children: <section className="px-3 py-6">{i.children}</section>,

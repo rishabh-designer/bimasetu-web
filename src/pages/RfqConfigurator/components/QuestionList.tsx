@@ -1,9 +1,10 @@
-import { Input, Select } from 'antd';
+import { Select } from 'antd';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
 import Button from '../../../components/Button';
 import { Chip } from '../../../components/Chips';
 import EmptyState from '../../../components/EmptyState';
+import { SearchField } from '../../../components/SearchField';
 import { ConfigOverview, RfqQuestion } from '../../../services/rfq';
 import { CHOICE_TYPES } from '../../../utils/rfqForm';
 
@@ -44,13 +45,12 @@ export default function QuestionList({
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Input.Search
-          allowClear
+        <SearchField
+          live
           className="min-w-[220px] flex-1"
           placeholder="Search questions, IDs or groups"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
           aria-label="Search questions"
+          onSearch={setSearch}
         />
         <Select
           allowClear
@@ -95,11 +95,11 @@ export default function QuestionList({
       {!list.length ? (
         <EmptyState title="No questions match these filters" />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-solid border-neutral-200">
+        <div className="flex flex-col gap-2">
           {list.map((q) => {
             const head =
               q.group !== group ? (
-                <div className="bg-neutral-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-600">
+                <div className="mb-2 rounded-lg bg-side-bar p-3 text-xs font-semibold uppercase tracking-wide text-side-ink">
                   {(group = q.group)}
                 </div>
               ) : null;
@@ -112,7 +112,7 @@ export default function QuestionList({
                   type="button"
                   onClick={() => onEdit(q)}
                   className={clsx(
-                    'grid w-full cursor-pointer grid-cols-[64px_1fr] items-start gap-3 border-0 border-t border-solid border-neutral-100 bg-neutral-0 px-3 py-2.5 text-left hover:bg-primary-25 md:grid-cols-[64px_1fr_auto]',
+                    'grid w-full cursor-pointer grid-cols-[64px_1fr] items-start gap-3 rounded-lg border-hairline border-solid border-transparent bg-neutral-0 p-3 text-left transition-[border-color,box-shadow] duration-150 hover:border-neutral-0 hover:shadow-glow focus-visible:border-neutral-0 focus-visible:shadow-glow motion-reduce:transition-none md:grid-cols-[64px_1fr_auto]',
                     q.status === 'RETIRED' && 'opacity-60',
                     lastChanged === q.questionId && 'bg-warning-50',
                   )}

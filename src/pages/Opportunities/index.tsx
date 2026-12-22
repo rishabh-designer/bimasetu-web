@@ -32,38 +32,37 @@ export default function OpportunitiesPage() {
         tabs={op.pills.map((p) => ({ key: p.value, label: p.label }))}
       >
         <section className="flex flex-col gap-3 px-3 py-6">
-          <SearchField
-            placeholder="Account, product or opportunity id"
-            onSearch={op.setQ}
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-              <Select
-                allowClear
-                placeholder="Any stage"
-                className="w-48"
-                value={op.stage}
-                onChange={op.setStage}
-                options={op.stageOptions}
-              />
-              <Select
-                allowClear
-                showSearch
-                optionFilterProp="label"
-                placeholder="Any product"
-                className="w-48"
-                value={op.productId}
-                onChange={op.setProductId}
-                options={op.productOptions}
-              />
-              <Select
-                className="w-36"
-                value={op.sort}
-                onChange={op.setSort}
-                options={op.sortOptions}
-                aria-label="Sort"
-              />
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <SearchField
+              placeholder="Account, product or opportunity id"
+              onSearch={op.setQ}
+              className="flex-1"
+            />
+            <Select
+              allowClear
+              placeholder="Any stage"
+              className="w-48"
+              value={op.stage}
+              onChange={op.setStage}
+              options={op.stageOptions}
+            />
+            <Select
+              allowClear
+              showSearch
+              optionFilterProp="label"
+              placeholder="Any product"
+              className="w-48"
+              value={op.productId}
+              onChange={op.setProductId}
+              options={op.productOptions}
+            />
+            <Select
+              className="w-36"
+              value={op.sort}
+              onChange={op.setSort}
+              options={op.sortOptions}
+              aria-label="Sort"
+            />
           </div>
           <LineTable
             lines={op.rows}
