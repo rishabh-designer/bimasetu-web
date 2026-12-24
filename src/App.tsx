@@ -26,6 +26,16 @@ import { AppRoute, appRoutes } from './routes';
 const ButtonGalleryPage = import.meta.env.DEV
   ? lazy(() => import('./pages/DevButtons'))
   : null;
+/** Local dev only: example quote comparison reports (QCR-HANDOFF.md). */
+const QcrExamplePage = import.meta.env.DEV
+  ? lazy(() => import('./pages/QcrExample'))
+  : null;
+const QCR_EXAMPLE_ROUTE: AppRoute | null = QcrExamplePage && {
+  key: 'qcr-example',
+  path: '/placement/:qcrExample',
+  component: QcrExamplePage,
+  roles: ['PLACEMENT', 'PLACEMENT_HEAD', 'ADMIN'],
+};
 import './styles/antd-overrides.css';
 import './styles/globals.css';
 import './styles/tokens.css';
@@ -89,6 +99,16 @@ function Main() {
               element={
                 <Suspense fallback={null}>
                   <ButtonGalleryPage />
+                </Suspense>
+              }
+            />
+          )}
+          {QCR_EXAMPLE_ROUTE && (
+            <Route
+              path={QCR_EXAMPLE_ROUTE.path}
+              element={
+                <Suspense fallback={null}>
+                  <Guard route={QCR_EXAMPLE_ROUTE} />
                 </Suspense>
               }
             />

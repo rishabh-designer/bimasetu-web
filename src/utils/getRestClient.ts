@@ -133,4 +133,19 @@ export async function downloadAuthenticatedFile(
   setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
 }
 
+/** An authenticated file's bytes, for reading in the page. */
+export async function getAuthenticatedBytes(url: string) {
+  const token = localStorage.getItem('token');
+  const response = await fetch(url, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!response.ok) {
+    throw {
+      status: response.status,
+      message: 'Could not read the file',
+    } as ApiError;
+  }
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 export default getRestClient;

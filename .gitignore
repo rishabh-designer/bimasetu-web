@@ -5,3 +5,6 @@ dist
 .env*.local
 .env.local
 .vercel
+
+# QCR team photos and client logos: this repo is public, keep them local until signed off
+src/assets/qcr/private/

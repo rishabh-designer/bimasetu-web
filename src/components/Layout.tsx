@@ -57,6 +57,10 @@ const SCREENS: [RegExp, Crumb[]][] = [
     /^\/placement\/cases\/\d+/,
     [{ label: 'Placement', to: '/placement' }, { label: 'Placement Case' }],
   ],
+  [
+    /^\/placement\/qcr-example/,
+    [{ label: 'Placement', to: '/placement' }, { label: 'QCR Examples' }],
+  ],
   [/^\/placement/, [{ label: 'Placement' }]],
   [/^\/home/, [{ label: 'Home' }]],
   [/^\/team/, [{ label: 'Team' }]],

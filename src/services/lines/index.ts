@@ -1,4 +1,4 @@
-import getRestClient from '../../utils/getRestClient';
+import getRestClient, { getAuthenticatedBytes } from '../../utils/getRestClient';
 
 /** A file attached to a query, as sent (base64). */
 export type QueryFilePayload = { fileName: string; contentType: string; data: string };
@@ -266,6 +266,8 @@ export default {
   /** The QCR PDF BimaSetu sent (BK's quote comparison report), opened or downloaded with the user's token. */
   qcrPdfUrl: (id: number, qcrId: number, download?: boolean) =>
     `${base()}/${id}/qcrs/${qcrId}/pdf${download ? '?download=1' : ''}`,
+  qcrPdfBytes: (id: number, qcrId: number) =>
+    getAuthenticatedBytes(`${base()}/${id}/qcrs/${qcrId}/pdf`),
   /** QA: the PDF BK made for a rater quote (opened or downloaded with the user's token). */
   quotePdfUrl: (id: number, quoteId: number, download?: boolean) =>
     `${base()}/${id}/quotes/${quoteId}/pdf${download ? '?download=1' : ''}`,

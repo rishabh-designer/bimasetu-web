@@ -47,6 +47,18 @@ export const colors = {
     /** BimaEndorse's button/primary/stroke/primary/clicked: a filled button's border while it works */
     'cta-pressed': '#E8E2FF',
   },
+  /** The quote comparison report (QCR) only: greys, gold and tints of its Figma design. */
+  qcr: {
+    soft: '#7E838B',
+    disabled: '#BEC2C6',
+    gold: '#B38F0A',
+    pill: '#FFCF0E',
+    'pill-line': '#FFE890',
+    'head-text': '#DBD7EA',
+    'banner-line': '#FFD2A8',
+    'banner-tint': '#FFF6ED',
+    rule: '#E8E2FF',
+  },
   neutral: {
     0: '#FFFFFF',
     25: '#FAFAFC',

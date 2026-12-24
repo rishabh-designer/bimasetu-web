@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="410" viewBox="-8.00 -8.00 416.00 410.48" fill="none"><defs><filter id="filter0_g_4991_4" x="-35.698" y="-35.698" width="471.396" height="465.879" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter10_i_4991_4" x="62.2637" y="61.0894" width="276.115" height="272.307" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter11_g_4991_4" x="30.8938" y="29.9783" width="338.208" height="334.528" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter12_i_4991_4" x="72.9023" y="71.6079" width="254.785" height="251.27" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter13_g_4991_4" x="58.388" y="57.0911" width="283.222" height="280.301" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter1_i_4991_4" x="9.45898" y="8.89209" width="381.967" height="376.699" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter2_g_4991_4" x="-20.5827" y="-20.7849" width="441.162" height="436.061" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter3_i_4991_4" x="23.8633" y="23.1289" width="353.096" height="348.225" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter4_i_4991_4" x="37.4727" y="36.5825" width="325.818" height="321.323" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="2.16706" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.0941176 0 0 0 0 0.411765 0 0 0 0 0.956863 0 0 0 0.48 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter5_g_4991_4" x="-5.18821" y="-5.60716" width="410.378" height="405.702" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter6_i_4991_4" x="38.5234" y="37.6235" width="323.699" height="319.235" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter7_g_4991_4" x="7.90358" y="7.30397" width="384.189" height="379.875" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<filter id="filter8_i_4991_4" x="51.002" y="49.9536" width="298.693" height="294.573" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="1.88119" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.466667 0 0 0 0 0 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4991_4" />
+</filter>
+<filter id="filter9_g_4991_4" x="19.7278" y="18.9612" width="360.546" height="356.558" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="592" result="displacementX" />
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="593" result="displacementY" />
+<feColorMatrix in="displacementX" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXRed" />
+<feColorMatrix in="displacementY" type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" />
+<feComposite in="displacementXRed" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="sourceDisplacedAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+<feComponentTransfer result="inputSourceAlpha">
+<feFuncA type="gamma" exponent="0.2" />
+</feComponentTransfer>
+<feComposite in="sourceDisplacedAlpha" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="displacementAlphasMultiplied" />
+<feComposite in="displacementAlphasMultiplied" operator="arithmetic" k1="0" k2="0" k3="-0.5" k4="0.5" result="centeringAdjustment" />
+<feComposite in="displacementX" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="displacementXFinal" />
+<feComposite in="displacementY" in2="displacementAlphasMultiplied" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+<feComposite in="centeringAdjustment" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1" result="displacementYFinal" />
+<feComposite in="displacementXFinal" in2="displacementYFinal" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+<feComposite in2="displacementAlphasMultiplied" operator="in" result="displacementMap" />
+<feFlood flood-color="rgb(127, 127, 127)" flood-opacity="1" />
+<feComposite in2="displacementAlphasMultiplied" operator="out" />
+<feComposite in2="displacementMap" operator="over" result="displacementMapWithBg" />
+<feDisplacementMap in="shape" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImage" />
+<feColorMatrix in="shape" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 127 0" result="imageOpaque" />
+<feDisplacementMap in="imageOpaque" in2="displacementMapWithBg" scale="71.395957946777344" xChannelSelector="R" yChannelSelector="G" width="100%" height="100%" result="displacedImageOpaque" />
+<feColorMatrix in="displacedImage" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" result="displacedImageRed" />
+<feColorMatrix in="shape" type="matrix" values="0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0" />
+<feComposite in="displacedImageRed" operator="atop" result="transparencyRedMap" />
+<feColorMatrix in="transparencyRedMap" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="transparencyAlphaMap" />
+<feComposite in="displacedImageOpaque" in2="imageOpaque" operator="over" />
+<feComposite in2="transparencyAlphaMap" operator="in" result="effect1_texture_4991_4" />
+</filter>
+<radialGradient id="paint1_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 197.241) rotate(90) scale(250.977 226.163)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint2_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(199.998 197.245) rotate(90) scale(232.007 209.068)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint3_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200.001 197.244) rotate(90) scale(212.692 191.663)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint4_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(199.998 197.242) rotate(90) scale(196.26 176.856)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint5_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200.001 197.24) rotate(90) scale(181.426 163.488)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint6_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(199.998 197.242) rotate(90) scale(167.41 150.858)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+<radialGradient id="paint7_radial_4991_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(199.999 197.241) rotate(90) scale(132.909 119.768)">
+<stop offset="0.15" stop-color="#FF7700" />
+<stop offset="1" stop-color="white" />
+</radialGradient>
+</defs><g id="product.icon/final">
+<g id="Union" filter="url(#filter0_g_4991_4)">
+<path d="M200.592 0C221.091 31.1986 239.557 41.6417 291.507 41.0411L291.507 66.4392H309.677C359.561 66.4392 400 108.083 400 159.454L400 234.198C400 285.569 359.561 327.213 309.677 327.213H291.507V353.442C239.557 352.841 221.091 363.284 200.592 394.483C175.723 362.325 158.269 349.629 109.677 353.442L109.677 327.213H90.3226C40.4388 327.213 7.27486e-07 285.569 0 234.198L0 159.454C7.27485e-07 108.083 40.4388 66.4392 90.3226 66.4392L109.677 66.4392V41.0411C158.269 44.8535 175.723 32.1579 200.592 0Z" fill="url(#paint1_radial_4991_4)" />
+</g>
+<g id="Union_2" filter="url(#filter1_i_4991_4)">
+<path d="M201.008 8.89209C220.583 38.6842 238.217 48.6566 287.825 48.083L287.825 72.3361L305.176 72.3361C352.811 72.3361 391.427 112.103 391.427 161.158L391.427 232.532C391.427 281.587 352.811 321.354 305.176 321.354H287.825V346.4C238.217 345.827 220.583 355.799 201.008 385.591C177.26 354.883 160.593 342.76 114.192 346.4V321.354H95.7097C48.0748 321.354 9.45899 281.587 9.45898 232.532L9.45898 161.158C9.45899 112.103 48.0748 72.3361 95.7097 72.3361H114.192L114.192 48.083C160.593 51.7236 177.26 39.6002 201.008 8.89209Z" fill="#FFE9D3" />
+</g>
+<g id="Union_3" filter="url(#filter2_g_4991_4)">
+<path d="M200.545 14.9131C219.494 43.7535 236.565 53.4072 284.588 52.852L284.588 76.3303H301.385C347.498 76.3303 384.88 114.827 384.88 162.314L384.88 231.409C384.88 278.896 347.498 317.393 301.385 317.393H284.588V341.639C236.565 341.084 219.494 350.737 200.545 379.578C177.556 349.851 161.421 338.115 116.502 341.639L116.502 317.393H98.6105C52.4974 317.393 15.1152 278.896 15.1152 231.409L15.1152 162.314C15.1152 114.827 52.4974 76.3303 98.6105 76.3303H116.502L116.502 52.852C161.421 56.3762 177.556 44.6402 200.545 14.9131Z" fill="url(#paint2_radial_4991_4)" />
+</g>
+<g id="Union_4" filter="url(#filter3_i_4991_4)">
+<path d="M200.934 23.1289C219.029 50.6691 235.33 59.8877 281.188 59.3575L281.188 81.7774H297.228C341.262 81.7774 376.959 118.538 376.959 163.885L376.959 229.865C376.959 275.212 341.262 311.973 297.228 311.973H281.188V335.126C235.33 334.595 219.029 343.814 200.934 371.354C178.981 342.967 163.573 331.76 120.68 335.126L120.68 311.973H103.595C59.5602 311.973 23.8633 275.212 23.8633 229.865L23.8633 163.885C23.8633 118.538 59.5602 81.7774 103.595 81.7774H120.68L120.68 59.3575C163.573 62.7229 178.981 51.5159 200.934 23.1289Z" fill="#FFE9D3" />
+</g>
+<g id="Union_5" filter="url(#filter4_i_4991_4)">
+<path d="M200.864 36.5825C217.561 61.9951 232.602 70.5015 274.918 70.0123V90.7001H289.718C330.351 90.7001 363.29 124.621 363.29 166.465L363.29 227.347C363.29 269.191 330.351 303.112 289.718 303.112H274.918V324.476C232.602 323.987 217.561 332.493 200.864 357.906C180.607 331.712 166.39 321.371 126.81 324.476L126.81 303.112H111.044C70.4118 303.112 37.4727 269.191 37.4727 227.347L37.4727 166.465C37.4727 124.621 70.4118 90.7001 111.044 90.7001L126.81 90.7001L126.81 70.0123C166.39 73.1177 180.607 62.7765 200.864 36.5825Z" fill="#DDE8FF" />
+</g>
+<g id="Union_6" filter="url(#filter5_g_4991_4)">
+<path d="M200.502 30.0908C217.874 56.5302 233.523 65.3803 277.549 64.8713V86.395H292.947C335.221 86.395 369.491 121.687 369.491 165.221L369.491 228.563C369.491 272.097 335.221 307.389 292.947 307.389H277.549L277.549 329.616C233.523 329.107 217.874 337.957 200.502 364.397C179.427 337.144 164.635 326.385 123.456 329.616L123.456 307.389H107.054C64.7798 307.389 30.5098 272.097 30.5098 228.563L30.5098 165.221C30.5098 121.687 64.7798 86.395 107.054 86.395L123.456 86.395L123.456 64.8713C164.635 68.1021 179.427 57.3431 200.502 30.0908Z" fill="url(#paint3_radial_4991_4)" />
+</g>
+<g id="Union_7" filter="url(#filter6_i_4991_4)">
+<path d="M200.853 37.6235C217.441 62.871 232.385 71.3221 274.425 70.8361V91.3894H289.13C329.498 91.3894 362.223 125.09 362.223 166.662L362.223 227.148C362.223 268.72 329.498 302.421 289.13 302.421H274.425V323.646C232.385 323.16 217.441 331.611 200.853 356.859C180.727 330.835 166.603 320.561 127.28 323.646L127.28 302.421H111.617C71.2485 302.421 38.5234 268.72 38.5234 227.148L38.5234 166.662C38.5234 125.09 71.2485 91.3894 111.617 91.3894L127.28 91.3894L127.28 70.8361C166.603 73.9212 180.727 63.6473 200.853 37.6235Z" fill="#FFE9D3" />
+</g>
+<g id="Union_8" filter="url(#filter7_g_4991_4)">
+<path d="M200.462 43.002C216.491 67.3988 230.932 75.5652 271.556 75.0955V94.9564H285.765C324.773 94.9564 356.395 127.521 356.395 167.693L356.395 226.141C356.395 266.312 324.773 298.878 285.765 298.878H271.556V319.388C230.932 318.918 216.491 327.085 200.462 351.481C181.014 326.334 167.365 316.407 129.368 319.388L129.368 298.878H114.232C75.2241 298.878 43.6016 266.312 43.6016 226.141L43.6016 167.693C43.6016 127.521 75.2241 94.9564 114.232 94.9564L129.368 94.9564L129.368 75.0955C167.365 78.0767 181.014 68.1489 200.462 43.002Z" fill="url(#paint4_radial_4991_4)" />
+</g>
+<g id="Union_9" filter="url(#filter8_i_4991_4)">
+<path d="M200.791 49.9536C216.098 73.2506 229.887 81.0488 268.68 80.6003V99.5659H282.248C319.498 99.5659 349.695 130.663 349.695 169.023L349.695 224.837C349.695 263.197 319.498 294.294 282.248 294.294H268.68V313.88C229.887 313.431 216.098 321.229 200.791 344.526C182.22 320.513 169.186 311.033 132.902 313.88L132.902 294.294H118.449C81.1989 294.294 51.002 263.197 51.002 224.837L51.002 169.023C51.002 130.663 81.1989 99.5659 118.449 99.5659L132.902 99.5659L132.902 80.6003C169.186 83.4472 182.22 73.9669 200.791 49.9536Z" fill="#FFE9D3" />
+</g>
+<g id="Union_10" filter="url(#filter9_g_4991_4)">
+<path d="M200.429 54.6592C215.247 77.2119 228.596 84.761 266.149 84.3268V102.687H279.284C315.344 102.687 344.576 132.79 344.576 169.925L344.576 223.956C344.576 261.09 315.344 291.194 279.284 291.194H266.149V310.154C228.596 309.72 215.247 317.269 200.429 339.821C182.452 316.575 169.835 307.398 134.709 310.154V291.194H120.718C84.658 291.194 55.4258 261.09 55.4258 223.956L55.4258 169.925C55.4258 132.79 84.658 102.687 120.718 102.687L134.709 102.687L134.709 84.3268C169.835 87.0827 182.452 77.9053 200.429 54.6592Z" fill="url(#paint5_radial_4991_4)" />
+</g>
+<g id="Union_11" filter="url(#filter10_i_4991_4)">
+<path d="M200.73 61.0894C214.88 82.6254 227.627 89.8342 263.488 89.4196V106.952H276.03C310.465 106.952 338.379 135.698 338.379 171.159V222.754C338.379 258.214 310.465 286.961 276.03 286.961H263.488V305.066C227.627 304.651 214.88 311.86 200.73 333.396C183.563 311.198 171.515 302.434 137.973 305.066V286.961H124.612C90.1781 286.961 62.2637 258.214 62.2637 222.754L62.2637 171.159C62.2637 135.698 90.1781 106.952 124.612 106.952H137.973L137.973 89.4196C171.515 92.0512 183.563 83.2876 200.73 61.0894Z" fill="#FFE9D3" />
+</g>
+<g id="Union_12" filter="url(#filter11_g_4991_4)">
+<path d="M200.393 65.6763C214.066 86.4867 226.384 93.4526 261.036 93.052V109.993L273.156 109.993C306.43 109.993 333.404 137.771 333.404 172.037V221.894C333.404 256.16 306.43 283.938 273.156 283.938H261.036V301.433C226.384 301.032 214.066 307.998 200.393 328.809C183.804 307.358 172.162 298.89 139.75 301.433V283.938H126.84C93.5657 283.938 66.5918 256.16 66.5918 221.894L66.5918 172.037C66.5918 137.771 93.5657 109.993 126.84 109.993H139.75L139.75 93.052C172.162 95.595 183.804 87.1266 200.393 65.6763Z" fill="url(#paint6_radial_4991_4)" />
+</g>
+<g id="Union_13" filter="url(#filter12_i_4991_4)">
+<path d="M200.672 71.6079C213.729 91.4802 225.491 98.1321 258.581 97.7495V113.927H270.155C301.929 113.927 327.687 140.453 327.687 173.174L327.687 220.783C327.687 253.504 301.929 280.03 270.155 280.03H258.581V296.736C225.491 296.354 213.729 303.006 200.672 322.878C184.831 302.395 173.713 294.308 142.763 296.736V280.03H130.434C98.6603 280.03 72.9023 253.504 72.9023 220.783L72.9023 173.174C72.9023 140.453 98.6603 113.927 130.434 113.927H142.763L142.763 97.7495C173.713 100.178 184.831 92.0912 200.672 71.6079Z" fill="#FFE9D3" />
+</g>
+<g id="Union_14" filter="url(#filter13_g_4991_4)">
+<path d="M200.313 92.7891C211.168 109.311 220.947 114.841 248.458 114.523L248.458 127.973H258.081C284.497 127.973 305.912 150.026 305.912 177.231V216.812C305.912 244.017 284.497 266.07 258.081 266.07H248.458V279.96C220.947 279.642 211.168 285.172 200.313 301.694C187.143 284.664 177.9 277.941 152.167 279.96L152.167 266.07H141.918C115.501 266.07 94.0859 244.017 94.0859 216.812L94.0859 177.231C94.0859 150.026 115.501 127.973 141.918 127.973H152.167L152.167 114.523C177.9 116.542 187.143 109.819 200.313 92.7891Z" fill="url(#paint7_radial_4991_4)" />
+</g>
+</g>
+</svg>
