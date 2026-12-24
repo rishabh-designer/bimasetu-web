@@ -8,7 +8,7 @@ import {
 } from '../lib/detailQueue';
 
 /**
- * useOpenDetail: opens an opportunity or prospect from a list, and saves the list (in the order shown) so
+ * useOpenDetail: opens an opportunity, prospect or placement case from a list, and saves the list (in the order shown) so
  * the top bar's QueueNav can step to the previous or next one.
  * Usage:
  *   const openOpportunity = useOpenDetail('opportunities');

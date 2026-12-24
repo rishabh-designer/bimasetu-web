@@ -3,7 +3,8 @@ import { Alert, App, Collapse, Descriptions, Select, Skeleton, Tabs, Timeline } 
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { usePageCrumb } from '../../context/PageCrumbContext';
 import Button from '../../components/Button';
 import { Chip } from '../../components/Chips';
 import EmptyState from '../../components/EmptyState';
@@ -43,7 +44,7 @@ const STAGE_SHORT: Record<string, string> = {
  * target premium), a left rail (the clock, the next action, the mandate) and tabs, so each part of the work has its
  * own place. It opens on the tab of the next action; ?tab= deep-links one.
  */
-export default function PlacementCasePage() {
+function CasePage() {
   const { id } = useParams();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
@@ -64,6 +65,8 @@ export default function PlacementCasePage() {
       .catch(setError);
   }, [id]);
   useEffect(load, [load]);
+  // the shell's breadcrumb names the case, so the page has no second one of its own
+  usePageCrumb(c?.code);
 
   const downloadPdf = async (versionNo: number) => {
     if (!c) return;
@@ -308,13 +311,6 @@ export default function PlacementCasePage() {
 
   return (
     <>
-      <div className="mb-2 text-sm uppercase text-neutral-500">
-        <Link to="/placement" className="text-neutral-500 hover:text-primary-400">
-          Placement
-        </Link>
-        <span className="mx-2 text-neutral-300">/</span>
-        <span className="font-medium text-neutral-800">{c.code}</span>
-      </div>
       <div className="mb-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
@@ -678,4 +674,10 @@ function RfqAnswers({ snapshot, files, onOpen }: { snapshot: RfqSnapshot; files:
       )}
     </>
   );
+}
+
+export default function PlacementCasePage() {
+  const { id } = useParams();
+  // stepping to another case starts the page afresh: no data, draft or error carries over from the last one
+  return <CasePage key={id} />;
 }

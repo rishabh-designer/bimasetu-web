@@ -4,10 +4,12 @@ import type { ColumnsType } from 'antd/es/table';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Chip } from '../../components/Chips';
 import EmptyState from '../../components/EmptyState';
 import { SearchField } from '../../components/SearchField';
+import { useOpenDetail } from '../../hooks/useOpenDetail';
+import { rememberDetailQueue, toCaseQueueItem } from '../../lib/detailQueue';
 import { PlacementCase, PlacementClock, PlacementStage } from '../../services/placement';
 import { fmtDate, fmtDateTime, toTitleCase } from '../../utils/format';
 import HomeTabs from '../Home/HomeTabs';
@@ -180,7 +182,7 @@ export default function QueueTable({
   onClearDesk: () => void;
   loading?: boolean;
 }) {
-  const navigate = useNavigate();
+  const openCase = useOpenDetail('placement/cases');
   const isClosed = tab === 'closed';
 
   const tabs: QueueTab[] = useMemo(() => {
@@ -243,7 +245,10 @@ export default function QueueTable({
         <span className="inline-flex items-center gap-1 whitespace-nowrap">
           <Link
             to={`/placement/cases/${c.id}`}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              rememberDetailQueue('placement/cases', rows.map(toCaseQueueItem));
+            }}
             className={clsx('font-medium', isClosed ? 'text-neutral-600' : 'text-primary-400')}
           >
             {c.code}
@@ -385,7 +390,7 @@ export default function QueueTable({
             tableLayout="fixed"
             pagination={rows.length > 50 ? { pageSize: 50, showSizeChanger: false } : false}
             onRow={(c) => ({
-              onClick: () => navigate(`/placement/cases/${c.id}`),
+              onClick: () => openCase(rows.map(toCaseQueueItem), c.id),
               className: clsx('cursor-pointer', isClosed && 'opacity-80'),
             })}
             locale={{

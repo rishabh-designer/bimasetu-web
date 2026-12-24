@@ -7,6 +7,8 @@ import Button from '../../components/Button';
 import { Chip } from '../../components/Chips';
 import PageHeader from '../../components/PageHeader';
 import { useAuth } from '../../context/AuthContext';
+import { useOpenDetail } from '../../hooks/useOpenDetail';
+import { rememberDetailQueue, toCaseQueueItem } from '../../lib/detailQueue';
 import placementService, {
   Mailbox,
   PlacementCase,
@@ -302,7 +304,7 @@ const CARD_TEXT =
   'text-[12px] font-medium leading-[1.2] text-side-muted transition-colors group-hover:text-side-brand-muted group-focus-visible:text-side-brand-muted';
 
 function Inbox() {
-  const navigate = useNavigate();
+  const openCase = useOpenDetail('placement/cases');
   const [items, setItems] = useState<PlacementInboxItem[] | null>(null);
   const [total, setTotal] = useState(0);
   const [all, setAll] = useState(false);
@@ -317,6 +319,8 @@ function Inbox() {
   }, []);
   if (!items || !items.length) return null;
   const shown = all ? items : items.slice(0, 6);
+  // one case can wait on you twice, so the queue lists each once
+  const queue = [...new Map(items.map((i) => [i.caseId, toCaseQueueItem({ ...i, id: i.caseId })])).values()];
   return (
     <section className="mb-6">
       <SectionTitle
@@ -338,8 +342,8 @@ function Inbox() {
               key={`${i.kind}-${i.caseId}-${n}`}
               role="link"
               tabIndex={0}
-              onClick={() => navigate(`/placement/cases/${i.caseId}`)}
-              onKeyDown={(e) => e.key === 'Enter' && navigate(`/placement/cases/${i.caseId}`)}
+              onClick={() => openCase(queue, i.caseId)}
+              onKeyDown={(e) => e.key === 'Enter' && openCase(queue, i.caseId)}
               className="group flex min-w-0 cursor-pointer flex-col rounded-2xl border-[0.5px] border-solid border-side-card bg-neutral-0 p-4 transition-[border-color,box-shadow] duration-150 hover:border-neutral-0 hover:shadow-glow-lg focus-visible:border-neutral-0 focus-visible:shadow-glow-lg focus-visible:outline-none"
             >
               <div>
@@ -349,7 +353,10 @@ function Inbox() {
               </div>
               <Link
                 to={`/placement/cases/${i.caseId}`}
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  rememberDetailQueue('placement/cases', queue);
+                }}
                 className="mt-3 text-sm font-semibold leading-none text-side-ink transition-colors group-hover:text-side-cta group-focus-visible:text-side-cta"
               >
                 {i.code}

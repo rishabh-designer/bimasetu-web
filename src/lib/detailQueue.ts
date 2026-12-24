@@ -1,15 +1,17 @@
 import type { QueueNavItem } from '../components/QueueNav';
+import { toTitleCase } from '../utils/format';
 
 /**
- * detailQueue: the list an opportunity or prospect page was opened from, so the top bar's QueueNav can
+ * detailQueue: the list an opportunity, prospect or placement case page was opened from, so the top bar's QueueNav can
  * step through it. A list saves its rows, in the order shown, when one is opened (hooks/useOpenDetail);
  * the layout reads them back. Kept per browser tab (sessionStorage), so two tabs can walk different lists.
  */
 
-/** The detail pages that have a queue, by their path segment, and what one item is called. */
+/** The detail pages that have a queue, by the path before their id, and what one item is called. */
 export const DETAIL_QUEUES = {
   opportunities: { noun: 'opportunity' },
   prospects: { noun: 'prospect' },
+  'placement/cases': { noun: 'ticket' },
 } as const;
 
 export type DetailKind = keyof typeof DETAIL_QUEUES;
@@ -24,7 +26,8 @@ export const buildDetailPath = (kind: DetailKind, id: QueueNavItem['id']) =>
 export function matchDetailPath(
   pathname: string,
 ): { kind: DetailKind; id: number } | null {
-  const [, segment, id] = pathname.match(/^\/([a-z-]+)\/(\d+)/) || [];
+  const [, segment, id] =
+    pathname.match(/^\/([a-z-]+(?:\/[a-z-]+)?)\/(\d+)/) || [];
   return segment && Object.prototype.hasOwnProperty.call(DETAIL_QUEUES, segment)
     ? { kind: segment as DetailKind, id: Number(id) }
     : null;
@@ -82,4 +85,15 @@ export const toProspectQueueItem = (row: {
   id: row.id,
   label: row.code,
   note: row.company ?? undefined,
+});
+
+/** A placement case as a queue item: its client goes beside the code. */
+export const toCaseQueueItem = (row: {
+  id: number;
+  code: string;
+  accountName: string;
+}): QueueNavItem => ({
+  id: row.id,
+  label: row.code,
+  note: toTitleCase(row.accountName),
 });
