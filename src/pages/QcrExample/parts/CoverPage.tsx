@@ -71,7 +71,7 @@ function QuoteDetails({ report }: { report: Report }) {
               </div>
               <div>
                 <div className={styles.label}>Premium</div>
-                <Premium value={c.premium} />
+                <Premium column={c} />
               </div>
             </>
           )}
@@ -98,6 +98,7 @@ function YourDetails({ report }: { report: Report }) {
             <div key={d.label}>
               <dt>{d.label}</dt>
               <dd title={d.value}>{d.value}</dd>
+              {d.note && <dd className={styles.inclGst}>{d.note}</dd>}
             </div>
           ))}
         </dl>

@@ -124,14 +124,15 @@
     theme('colors.qcr.banner-tint')
   );
 }
+/* as in Figma: drawn at its own size, its middle on the banner's bottom edge */
 .bannerIcon {
   position: absolute;
-  top: 80px;
-  right: 24px;
-  width: 400px;
-  height: 254px;
-  object-fit: contain;
-  object-position: bottom;
+  right: 224px;
+  bottom: 0;
+  /* the placeholder files are smaller than the product icons */
+  min-width: 360px;
+  max-width: none;
+  transform: translate(50%, 50%);
 }
 .company,
 .titleBlock {
@@ -217,6 +218,9 @@
   align-items: center;
   min-height: 74px;
 }
+.quoteRow + .quoteRow {
+  margin-top: 12px;
+}
 .quoteRow strong {
   display: block;
   overflow: hidden;
@@ -242,10 +246,11 @@
   font-weight: 600;
 }
 .gst {
-  margin-left: 6px;
+  display: block;
   color: var(--off);
   font-size: 18px;
   font-weight: 500;
+  line-height: 24px;
 }
 .partner {
   text-align: right;
@@ -320,6 +325,15 @@
   color: var(--cta);
 }
 
+.fields dd.inclGst {
+  margin-top: 0;
+  color: var(--off);
+  font-size: 18px;
+}
+.cell.unspecified {
+  color: var(--off);
+}
+
 /* insurer columns: the same grid as the table under them */
 .grid {
   display: grid;
@@ -385,6 +399,12 @@
 /* a row carried over to a new page keeps its distance from what is above it */
 .carried {
   padding-top: 24px;
+}
+.compact .cell {
+  min-height: 0;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
 .cell:last-child {
   border-right: 0;

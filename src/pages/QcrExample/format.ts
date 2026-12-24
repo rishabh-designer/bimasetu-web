@@ -3,6 +3,16 @@ import { findInsurerLogo } from '../../utils/insurerLogo';
 export const rupees = (n: number | null) =>
   n === null ? '-' : `₹${n.toLocaleString('en-IN')}`;
 
+/** "₹5,000 (+18% GST)" in an insurer's wording -> "₹5,000 (₹5,900 incl. GST)". */
+export const spellGst = (text: string) =>
+  text.replace(
+    /(?:(?:₹|Rs\.?|INR)\s*)?(\d[\d,]*(?:\.\d+)?)(?:\s*\/-)?\s*(?:\(\s*(?:\+|plus)\s*18\s*%\s*GST\s*\)|(?:\+|plus)\s*18\s*%\s*GST)/gi,
+    (_, figure: string) => {
+      const net = Number(figure.replace(/,/g, ''));
+      return `${rupees(net)} (${rupees(Math.round(net * 118) / 100)} incl. GST)`;
+    },
+  );
+
 export function ddmmyyyy(value: string | Date | null) {
   if (!value) return '-';
   const d = new Date(value);

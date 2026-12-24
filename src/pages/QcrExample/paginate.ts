@@ -5,7 +5,8 @@
 import { Row, Section } from './types';
 
 export type Block =
-  | { kind: 'section'; title: string }
+  /** keep: the section's rows are not split over two pages */
+  | { kind: 'section'; title: string; keep?: boolean }
   | { kind: 'row'; row: Row }
   | { kind: 'empty' };
 
@@ -57,31 +58,37 @@ function split(row: Row, perLine: number): Row[] {
     values: values.map((v) => v[i] ?? ''),
     continued: i > 0,
     continues: i < count - 1,
+    compact: row.compact,
   }));
 }
 
 export function toBlocks(
+  premium: Row[],
   sections: Section[],
   single: boolean,
   perLine: number,
 ): Block[] {
-  if (!sections.length)
-    return [
-      { kind: 'section', title: 'Coverages/Extensions' },
-      { kind: 'empty' },
-    ];
-  return sections.flatMap((s) => [
-    {
-      kind: 'section' as const,
-      title:
-        single && s.title === 'Coverages/Extensions'
-          ? 'What Is Covered/Extensions'
-          : s.title,
-    },
-    ...s.rows
+  const rows = (list: Row[]) =>
+    list
       .flatMap((row) => split(row, perLine))
-      .map((row) => ({ kind: 'row' as const, row })),
-  ]);
+      .map((row) => ({ kind: 'row' as const, row }));
+  const wording: Block[] = sections.length
+    ? sections.flatMap((s) => [
+        {
+          kind: 'section' as const,
+          title:
+            single && s.title === 'Coverages/Extensions'
+              ? 'What Is Covered/Extensions'
+              : s.title,
+        },
+        ...rows(s.rows),
+      ])
+    : [{ kind: 'section', title: 'Coverages/Extensions' }, { kind: 'empty' }];
+  return [
+    { kind: 'section', title: 'Premium', keep: true },
+    ...rows(premium),
+    ...wording,
+  ];
 }
 
 /**
@@ -97,8 +104,15 @@ export function paginate(
   const pages: number[][] = [[]];
   let room = first;
   blocks.forEach((block, i) => {
-    const need =
-      heights[i] + (block.kind === 'section' ? (heights[i + 1] ?? 0) : 0);
+    // a section bar brings its first row with it, or all of them when they are kept together
+    let need = heights[i];
+    if (block.kind === 'section') {
+      for (let j = i + 1; j < blocks.length; j++) {
+        if (blocks[j].kind === 'section') break;
+        need += heights[j];
+        if (!block.keep) break;
+      }
+    }
     // the cover may stay empty; a later page always takes at least one block
     if (need > room && (pages.length === 1 || pages[pages.length - 1].length)) {
       pages.push([]);

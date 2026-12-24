@@ -43,12 +43,15 @@ The pages only read from the server. Nothing is created, sent or saved.
 |---|---|
 | Products | `bimasetuProducts` in `/rfq-config` |
 | Premium, cover, validity | Quotes on placement lines (stages 6 to 15) |
+| GST and total premium | Setu's `gst` and `totalPremium`; if absent, 18% of the premium |
 | Coverages, deductibles and other sections | The text of each line's newest readable QCR PDF |
 | Your Details | The customer's answers on the line |
 
 - Only **8 products** have quotes and wording on the dev server: DNO, PI, CGL, Cyber, WC, CAR, GPA, GHI. The other 44 show "Awaiting quote" in every slot.
 - When one opportunity has too few insurers, quotes from other opportunities of the same product fill the rest. The page says so above the report. **Such a page is a layout sample, not a comparison anyone can act on.**
 - The PDF reader is made for the server's current template. It is a stand-in: the server already has these rows as data, so the new template should use them and drop the reader (`pdfText.ts`, `pdfReport.ts`).
+- Setu holds no **rate** or **stamp duty** figure. Those rows read "Not specified" unless a report file states them.
+- A line the dev server cannot serve is skipped (line 16033 returns 500).
 - On the dev server some QCR files are missing (OP-2557 and OP-2428 return 404), and OP-21190's newest file has no content, so an older one is used.
 
 ### Layout rules
@@ -69,6 +72,21 @@ The pages only read from the server. Nothing is created, sent or saved.
 | Your Details | At most six fields; answers over 60 characters are left out |
 | Company name over 34 characters | Smaller type |
 | No coverage wording at all | The section says so |
+
+### Premium section
+
+Every report, one to five quotes, opens its table with **Premium**, ahead of the coverages.
+
+| Row | Shows |
+|---|---|
+| Rate | The report file's figure, else "Not specified" |
+| Net premium | Premium before GST |
+| GST | Amount, with "(18%)" when it is 18% of the net premium |
+| Stamp duty | The report file's figure, else "Not specified" |
+| Total premium | Amount, then "including GST" |
+
+- The section is never split over two pages. An insurer with no quote shows "-".
+- On the cover and in the insurer strip, the net premium is large, with "{total} incl. GST" under it. "+ 18% GST" is no longer written anywhere, including inside an insurer's own wording, which is rewritten to "₹X (₹Y incl. GST)".
 
 Checked on 24 December 2026: all 260 pages rendered with no content under a footer or off the page, no broken image, no overlapping quote columns, correct page numbers and the right quote count. For one Directors and Officers report, the first rows were compared with what the reader extracted: the values sit under the right insurer.
 
@@ -156,6 +174,8 @@ The server's PDF already has: quote details, your details (insured name, busines
 
 52 products: 16 have their own icon, 36 share 28 placeholder icons.
 
+**On the cover banner** the icon is drawn at its own size with its middle on the banner's bottom edge, so the banner cuts off its lower half (Figma `4989:3889`). Do not shrink it to fit. Figma has no cover for the placeholder icons, so they are scaled up to the same 360px minimum width.
+
 **Product IDs** below are from `bimasetuProducts` in the `/rfq-config` response (dev server, 24 December 2026), not from the `products` list in the same response, which numbers products differently. Check that production uses the same IDs.
 
 ### Products with their own icon
@@ -235,7 +255,8 @@ Figma file "BK Website 004", component set `product.icon/final`. In the repo as 
 
 ## Content corrections for the design
 
-- Legal text: use the wording in the server's current PDF (perpetual registration). The design still shows an older "Valid till" date.
+- Legal text: use the disclaimer on bimakavach.com, as the examples now do (`content.ts`). Compared with it, the server PDF's text lacks the CIN, registered office and phone lines, and has an extra "acts solely as an insurance broker" paragraph that the website does not show. The design still shows an older "Valid till" date.
+- The website's first disclaimer line repeats the company name ("CIN- BimaKavach Insurance Broking Pvt. Ltd. CIN:"). The examples write it once; the website needs the same fix.
 - "Principle Officer" should be "Principal Officer" (also wrong in today's PDF).
 - "Deductables" should be "Deductibles" (single-quote design).
 - Sample content is mixed up: the Workmen's Compensation sample shows Directors and Officers coverages. In the three-quote design, some logos do not match their names, and the cover lists different insurers from the comparison table. The single-quote design repeats some rows.

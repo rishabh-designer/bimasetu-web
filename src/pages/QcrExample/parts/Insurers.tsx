@@ -31,10 +31,12 @@ export const Cover = ({
   );
 };
 
-export const Premium = ({ value }: { value: number | null }) => (
+export const Premium = ({ column }: { column: QuoteColumn }) => (
   <span className={styles.money}>
-    {rupees(value)}
-    {value !== null && <span className={styles.gst}>+ 18% GST</span>}
+    {rupees(column.premium)}
+    {column.total !== null && (
+      <span className={styles.gst}>{rupees(column.total)} incl. GST</span>
+    )}
   </span>
 );
 
@@ -62,7 +64,7 @@ export function InsurerStrip({
           <strong>{c.insurer ?? `Quote ${i + 1}`}</strong>
           {c.insurer ? (
             <>
-              <Premium value={c.premium} />
+              <Premium column={c} />
               <Cover column={c} top={top} />
               <span className={styles.meta}>
                 Valid till {ddmmyyyy(c.validUntil)}

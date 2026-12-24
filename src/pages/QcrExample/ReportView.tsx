@@ -53,6 +53,7 @@ export default function ReportView({ report }: { report: Report }) {
   const size = landscape ? LANDSCAPE : PORTRAIT;
   const { topCover } = highlights(report.columns);
   const blocks = toBlocks(
+    report.premium,
     report.sections,
     single,
     charsPerLine(size.width, count),
