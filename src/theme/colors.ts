@@ -28,6 +28,10 @@ export const colors = {
     success: SUCCESS,
     'success-border': '#A9EAA2',
     'success-subtle': '#ECFBEA',
+    /** Figma's semantic caution set (label, border-subtle, background-subtle): a soft yellow notice */
+    caution: '#B38F0A',
+    'caution-border': '#FFE890',
+    'caution-subtle': '#FFF9E6',
     /** BimaNetra's --color-divider: the border of a step not reached yet */
     divider: '#D2D5D8',
     /** BimaEndorse's ink/soft: icons on small neutral buttons (the queue navigator's chevrons) */

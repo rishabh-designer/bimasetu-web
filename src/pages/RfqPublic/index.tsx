@@ -1,5 +1,6 @@
 import { Alert, Skeleton } from 'antd';
 import { useParams } from 'react-router-dom';
+import logo from '../../assets/brand/bimakavach-logo.svg';
 import Button from '../../components/Button';
 import { RfqErrorSummary, SaveLine } from '../../components/rfq/RfqBits';
 import RfqFormView, { RfqReadOnly } from '../../components/rfq/RfqFormView';
@@ -27,13 +28,11 @@ export default function RfqPublicPage() {
   return (
     <div className="min-h-screen bg-shell">
       <header className="bg-primary-400 px-5 py-3 text-neutral-0">
-        <div className="mx-auto flex max-w-[820px] items-center gap-3">
-          <div className="grid h-8 w-8 place-items-center rounded-md bg-neutral-0 text-sm font-bold text-primary-400">
-            BK
-          </div>
-          <div>
-            <div className="text-base font-semibold">BimaKavach</div>
-            <div className="text-xs opacity-80">Request for quotation</div>
+        {/* Figma 1804:1129: the logo at one end, what this page is at the other */}
+        <div className="mx-auto flex max-w-[820px] items-center justify-between gap-3">
+          <img src={logo} width={179} height={20} alt="BimaKavach" />
+          <div className="text-xs font-medium leading-[18px]">
+            Request for quotation
           </div>
         </div>
       </header>
@@ -91,13 +90,14 @@ export default function RfqPublicPage() {
                 description="Please review the answers and approve it again."
               />
             )}
+            {/* prefill notice (Figma 1804:1151) */}
             {rfq.journey !== 'new' &&
               rfq.permissions.canEdit &&
               Object.keys(rfq.prefill).length > 0 && (
-                <Alert
-                  type="info"
-                  message="We've prefilled answers you gave us before. Check them - every answer can be edited."
-                />
+                <div className="rounded-[12px] border-hairline border-solid border-side-caution-border bg-side-caution-subtle p-2 text-sm font-medium text-side-caution">
+                  We've prefilled answers you gave us before. Check them - every
+                  answer can be edited.
+                </div>
               )}
             {banner?.kind === 'errors' && (
               <RfqErrorSummary
